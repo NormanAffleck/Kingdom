@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flame Dragon Battle Command | Version 3</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
+:root{--bg:#091321;--panel:#111f31;--panel2:#0d1929;--line:#2a3b51;--gold:#f6cd76;--muted:#a3b5cc;--blue:#68aaff;--green:#4ed7aa;--red:#ff8794;--purple:#b69aff}
+body.light{--bg:#f2f5f9;--panel:#fff;--panel2:#edf2f8;--line:#cbd5e1;--gold:#91620b;--muted:#536477;--blue:#2468b5;--green:#087a55;--red:#c13c51;--purple:#7350ad;color:#172334}
+body.light .tabs{background:var(--bg)}body.light .tabs a{background:#e3eaf2;border-color:#c3cedb;color:#172334}
+body.light .step,body.light .callout{background:#e8eef6;color:#172334}
+body.light .warning{background:#fff5e7;color:#553817;border-color:#d9ae70}body.light .warning p{color:#634c2e}
+body.light .map{background:#e8eef6}body.light th{background:#e5ebf3}
+.controls{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.controls button,.plan-switch button{border:1px solid var(--line);background:var(--panel);color:inherit;padding:9px 13px;border-radius:9px;font-weight:800;cursor:pointer}
+.controls button.active,.plan-switch button.active{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.plan-switch{display:flex;gap:8px;margin:12px 0 18px}
+.plan-page[hidden]{display:none!important}
+.plan-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 9px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:.08em}
+
+body{margin:0;background:var(--bg);color:#e9eff8;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding:22px}
+header{padding-top:34px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top{font-size:11px;letter-spacing:.14em;font-weight:800}.gold{color:var(--gold)}
+h1{font-size:clamp(38px,7vw,72px);line-height:.91;letter-spacing:-.065em;margin:18px 0}
+h1 span{color:var(--gold)}h2{font-size:22px;margin:0 0 13px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:18px}.hero p{color:var(--muted);margin:0}.crest{font-size:78px;filter:drop-shadow(0 0 24px #f6cd7650)}
+.stats,.grid,.rosters,.phasebar,.pet-grid{display:grid;gap:10px}
+.stats{grid-template-columns:repeat(3,1fr);margin:24px 0}
+.stats>div,.panel,.rosters>div,.phasebar>div,.pet-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats strong{display:block;font-size:27px;color:var(--gold)}.stats small,.muted{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0}
+.tabs a,.text-link{color:var(--gold);text-decoration:none}.tabs a{text-align:center;color:inherit;background:#1b2b40;border:1px solid #40516a;border-radius:10px;padding:10px;font-weight:800}
+.tabs a:hover,.text-link:hover{border-color:var(--gold);color:#ffe4a8}.tabs small{display:block;font-size:10px;color:var(--muted);font-weight:500}
+.panel{margin-bottom:16px;padding:20px}.panel-sub{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.map{width:100%;display:block;max-height:590px;background:#0b1727;border-radius:12px}.map text{font-family:system-ui,sans-serif}
+.route{stroke-dasharray:7 9;animation:move 1.1s linear infinite}@keyframes move{to{stroke-dashoffset:-32}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:10px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.rosters{grid-template-columns:repeat(2,minmax(0,1fr))}.rosters>div{padding:14px}.rosters strong{display:block}.rosters small{color:var(--muted)}
+.east{border-top:3px solid var(--gold)!important}.south{border-top:3px solid var(--red)!important}.centre{border-top:3px solid var(--blue)!important}.north{border-top:3px solid var(--blue)!important}.west{border-top:3px solid var(--purple)!important}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px}th,td{text-align:start;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold);font-size:11px;letter-spacing:.09em;text-transform:uppercase;background:#17273a}tbody tr:last-child td{border-bottom:0}
+.phasebar{grid-template-columns:repeat(6,1fr);margin:14px 0}.phasebar>div{text-align:center;padding:12px 6px}.phasebar b{display:block;color:var(--gold)}.phasebar small{font-size:10px;color:var(--muted)}
+.pet-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}.pet-card{padding:14px}.pet-card strong{display:block;color:var(--gold);font-size:16px}.pet-card p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.steps{display:grid;gap:8px;margin-top:12px}.step{display:flex;align-items:flex-start;gap:12px;background:#192a3e;padding:12px;border-radius:10px}
+.num{background:var(--gold);color:#152237;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;flex-shrink:0;font-weight:900}
+.warning{border:1px solid #8a6334;background:linear-gradient(120deg,#302416,#1b1a20);border-radius:12px;padding:15px;margin-top:13px}.warning strong{color:#ffd18a}.warning p{margin:5px 0 0;color:#d8c8ac}
+.callout{border-inline-start:3px solid var(--gold);padding:10px 14px;background:#192a3e;border-start-end-radius:10px;border-end-end-radius:10px;margin:12px 0}
+.pet-active{display:block;text-align:center;background:#14543f;border:1px solid #4ed7aa;color:#c9ffea;border-radius:9px;padding:11px;font-weight:850;white-space:nowrap}
+.pet-save{display:block;text-align:center;border:1px dashed var(--gold);color:var(--gold);border-radius:9px;padding:11px;font-weight:850;white-space:nowrap}
+.pet-expired{display:block;text-align:center;background:#17283b;color:#8293a8;border-radius:9px;padding:11px;white-space:nowrap}
+.rotation-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+details{margin-top:13px;border-top:1px solid #40516a;padding-top:11px}summary{cursor:pointer;color:var(--gold);font-weight:700}
+.text-link{display:inline-block;font-weight:800;border-bottom:1px solid #806b45;padding-bottom:2px}
+.sensei{position:fixed;bottom:16px;left:16px;z-index:30;display:flex;flex-direction:column;align-items:center;gap:3px;animation:float 3.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 3px 10px #2563c866)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sensei-avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#0a0a1a,#1a1a3e 50%,#0d2b55);border:2.5px solid #f5c842;display:grid;place-items:center;box-shadow:0 0 0 3px #f5c84225,0 0 16px #6464ff33}
+.sensei-avatar svg{width:42px;height:42px}.sensei-label{font-size:9px;font-weight:800;letter-spacing:.1em;color:#f5c842;background:#0d2b55;padding:2px 7px;border-radius:99px;border:1px solid #f5c84255}
+footer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-bottom:35px}
+@media(prefers-reduced-motion:reduce){.route,.sensei{animation:none}}
+@media(max-width:720px){header,main,footer{padding:14px}.stats{gap:7px}.stats>div{padding:10px}.stats strong{font-size:23px}.panel{padding:13px}.crest{font-size:48px}.phasebar{grid-template-columns:repeat(3,1fr)}.rosters,.pet-grid{grid-template-columns:1fr}.tabs a{padding:8px 3px;font-size:12px}.sensei{bottom:10px;left:10px}.sensei-avatar{width:46px;height:46px}.sensei-avatar svg{width:35px;height:35px}}
+@media print{body{background:white;color:#102030}.panel,.stats>div,.step,.pet-card{background:#eef3fa;color:#102030}.tabs,.sensei{display:none}.route{animation:none}a{color:#102030}}
+</style>
+</head>
+<body>
+<div class="controls" aria-label="Display settings">
+<button id="lang-en" class="active" onclick="setLang('en')">English</button>
+<button id="lang-ar" onclick="setLang('ar')">العربية</button>
+<button id="lang-zh" onclick="setLang('zh')">中文</button>
+<button id="theme-toggle" onclick="toggleTheme()">☀ Light mode</button>
+</div>
+<div class="sensei" title="Sensei Norman"><div class="sensei-avatar">
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 40Q8 33 14 31Q20 28 26 31Q32 33 32 40Z" fill="#2a3a6a"/><rect x="17.5" y="27" width="5" height="5" rx="1" fill="#f0c090"/>
+<ellipse cx="20" cy="20" rx="9" ry="10" fill="#f5d0a0"/><ellipse cx="20" cy="11.5" rx="9" ry="5" fill="#eee"/><ellipse cx="20" cy="10" rx="7.5" ry="3.5" fill="#f5f5f5"/>
+<ellipse cx="11.5" cy="16" rx="2.5" ry="4" fill="#eee"/><ellipse cx="28.5" cy="16" rx="2.5" ry="4" fill="#eee"/>
+<ellipse cx="16.5" cy="20.5" rx="2" ry="2.1" fill="white"/><ellipse cx="16.5" cy="20.7" rx="1.2" ry="1.3" fill="#4a6fa5"/><ellipse cx="23.5" cy="20.5" rx="2" ry="2.1" fill="white"/><ellipse cx="23.5" cy="20.7" rx="1.2" ry="1.3" fill="#4a6fa5"/>
+<path d="M14.5 17.8Q16.5 17 18.5 17.8M21.5 17.8Q23.5 17 25.5 17.8" stroke="#ccc" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<path d="M19.3 24Q20 25 20.7 24M17.5 27Q20 29 22.5 27" stroke="#b87040" stroke-width="1" fill="none" stroke-linecap="round"/>
+</svg></div><div class="sensei-label">SENSEI NORMAN</div></div>
+<header>
+<div class="top"><span>KINGSHOT / FLAME DRAGON TYRANT</span><span class="gold">● BATTLE COMMAND · V3</span></div>
+<div class="hero"><div><h1>ONE BATTLE.<br><span>FOUR AERIES.</span></h1><p>Six-hour operation · capture, defend, reinforce.</p></div><div class="crest">♛</div></div>
+<div class="stats"><div><strong>06:00</strong><small>Total operation · preparation + battle</small></div><div><strong>+50%</strong><small>Independent attribute buff per Aerie</small></div><div><strong>30 MIN</strong><small>Buff duration after capture</small></div></div>
+</header>
+<div class="plan-switch" style="max-width:1120px;margin:0 auto;padding:0 22px">
+<button id="plan-a-btn" class="active" onclick="showPlan('a')">PLAN A</button>
+<button id="plan-b-btn" onclick="showPlan('b')">PLAN B</button>
+</div>
+<div id="plan-a" class="plan-page">
+<main>
+<nav class="tabs" aria-label="Battle command sections">
+<a href="#battle-map">01 · BATTLE MAP<small>Battlefield overview</small></a>
+<a href="#timings">02 · TIMINGS<small>Battle schedule</small></a>
+<a href="#orders">03 · ORDERS<small>Team assignments</small></a>
+</nav>
+
+<section class="panel" id="battle-map">
+<div class="row"><h2 data-t="map">01 / Battle Map</h2><span class="muted">Four independent Aeries + central Dragon Throne</span></div>
+<div class="legend"><span><i class="dot" style="background:#f6cd76"></i>East · Lethality</span><span><i class="dot" style="background:#ff8794"></i>South · Health</span><span><i class="dot" style="background:#68aaff"></i>Dragon Throne / North</span><span><i class="dot" style="background:#b69aff"></i>West · Attack</span></div>
+<svg class="map" viewBox="0 0 620 520" role="img" aria-label="Schematic battlefield map showing four Aeries around the Dragon Throne">
+<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#25364b" stroke-width=".7"/></pattern>
+<marker id="arrGold" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f6cd76"/></marker>
+<marker id="arrBlue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#68aaff"/></marker>
+<marker id="arrRed" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff8794"/></marker>
+</defs><rect width="620" height="520" rx="15" fill="#0b1727"/><rect width="620" height="520" rx="15" fill="url(#grid)"/>
+<ellipse cx="310" cy="260" rx="205" ry="185" fill="none" stroke="#33465c" stroke-dasharray="5 8"/>
+<path class="route" d="M310 95L310 205" stroke="#68aaff" stroke-width="3" fill="none" marker-end="url(#arrBlue)"/>
+<path class="route" d="M105 260L225 260" stroke="#b69aff" stroke-width="3" fill="none"/>
+<path class="route" d="M515 260L395 260" stroke="#f6cd76" stroke-width="3" fill="none" marker-end="url(#arrGold)"/>
+<path class="route" d="M310 425L310 315" stroke="#ff8794" stroke-width="3" fill="none" marker-end="url(#arrRed)"/>
+<g><rect x="225" y="210" width="170" height="100" rx="15" fill="#172a40" stroke="#68aaff" stroke-width="3"/><text x="310" y="244" fill="#fff" text-anchor="middle" font-size="28">♛</text><text x="310" y="270" fill="#68aaff" text-anchor="middle" font-size="16" font-weight="800">DRAGON THRONE</text><text x="310" y="290" fill="#a3b5cc" text-anchor="middle" font-size="11">BABU + SHARK</text></g>
+<g><rect x="220" y="22" width="180" height="74" rx="11" fill="#14263a" stroke="#68aaff" stroke-width="2"/><text x="310" y="49" fill="#68aaff" text-anchor="middle" font-size="15" font-weight="800">NORTH AERIE</text><text x="310" y="69" fill="#fff" text-anchor="middle" font-size="13">+50% DEFENCE</text><text x="310" y="85" fill="#a3b5cc" text-anchor="middle" font-size="10">UNASSIGNED</text></g>
+<g><rect x="10" y="222" width="180" height="76" rx="11" fill="#14263a" stroke="#b69aff" stroke-width="2"/><text x="100" y="249" fill="#b69aff" text-anchor="middle" font-size="15" font-weight="800">WEST AERIE</text><text x="100" y="270" fill="#fff" text-anchor="middle" font-size="13">+50% ATTACK</text><text x="100" y="286" fill="#a3b5cc" text-anchor="middle" font-size="10">UNASSIGNED</text></g>
+<g><rect x="430" y="222" width="180" height="76" rx="11" fill="#14263a" stroke="#f6cd76" stroke-width="2.5"/><text x="520" y="249" fill="#f6cd76" text-anchor="middle" font-size="15" font-weight="800">EAST AERIE</text><text x="520" y="270" fill="#fff" text-anchor="middle" font-size="13">+50% LETHALITY</text><text x="520" y="286" fill="#f6cd76" text-anchor="middle" font-size="10">WARLEGEND + IDEAL</text></g>
+<g><rect x="220" y="425" width="180" height="76" rx="11" fill="#14263a" stroke="#ff8794" stroke-width="2"/><text x="310" y="452" fill="#ff8794" text-anchor="middle" font-size="15" font-weight="800">SOUTH AERIE</text><text x="310" y="473" fill="#fff" text-anchor="middle" font-size="13">+50% HEALTH</text><text x="310" y="489" fill="#ffb8c0" text-anchor="middle" font-size="10">DAMAR + PABLO</text></g>
+</svg>
+<div class="callout"><strong>Map rule:</strong> Each Aerie grants its own independent +50% attribute buff for 30 minutes. Capturing one does not grant the bonuses of the other Aeries.</div>
+</section>
+
+<section class="panel" id="timings">
+<div class="row"><h2 data-t="timings">02 / Timings</h2><span class="muted" data-t="schedule">Fixed six-hour schedule</span></div>
+<h3 style="margin:8px 0;color:var(--gold)">Battle schedule</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Time</th><th>Activity</th><th>Command note</th></tr></thead>
+<tbody>
+<tr><td><strong>00:00–01:00</strong></td><td>Preparation phase</td><td>Prepare for the active battle.</td></tr>
+<tr><td><strong>01:00–06:00</strong></td><td>Active battle</td><td>Capture, defend, reinforce, and contest objectives.</td></tr>
+</tbody></table></div>
+<div class="panel-sub">
+<h3 style="margin:0 0 8px;color:var(--gold)">Battle rhythm · each active hour has two halves</h3>
+<p class="muted" style="margin-top:0">The active battle runs from 01:00 to 06:00. Each hour is divided into an Aerie contesting period and a Protection period.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Battle hour</th><th>First 30 minutes</th><th>Second 30 minutes</th></tr></thead>
+<tbody>
+<tr><td><strong>Hour 1 · 01:00–02:00</strong></td><td>Aerie contesting<br><span class="muted">01:00–01:30</span></td><td>Protection · locked<br><span class="muted">01:30–02:00</span></td></tr>
+<tr><td><strong>Hour 2 · 02:00–03:00</strong></td><td>Aerie contesting<br><span class="muted">02:00–02:30</span></td><td>Protection · locked<br><span class="muted">02:30–03:00</span></td></tr>
+<tr><td><strong>Hour 3 · 03:00–04:00</strong></td><td>Aerie contesting<br><span class="muted">03:00–03:30</span></td><td>Protection · locked<br><span class="muted">03:30–04:00</span></td></tr>
+<tr><td><strong>Hour 4 · 04:00–05:00</strong></td><td>Aerie contesting<br><span class="muted">04:00–04:30</span></td><td>Protection · locked<br><span class="muted">04:30–05:00</span></td></tr>
+<tr><td><strong>Hour 5 · 05:00–06:00</strong></td><td>Aerie contesting<br><span class="muted">05:00–05:30</span></td><td>Protection · locked<br><span class="muted">05:30–06:00</span></td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Protection period:</strong> This is a locked period. Alliance members receive the applicable buffs; the team does not need to actively defend during this time.</div>
+</div>
+<h3 style="margin:22px 0 8px;color:var(--gold)">🐾 Pet rotation</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Rally leader</th><th>0–2 hours</th><th>2–4 hours</th></tr></thead>
+<tbody>
+<tr><td><strong style="color:var(--blue)">Babu</strong></td><td><span class="pet-active">● ACTIVE</span></td><td><span class="pet-expired">— EXPIRED</span></td></tr>
+<tr><td><strong style="color:var(--blue)">Warlegend</strong></td><td><span class="pet-save">◷ SAVE</span></td><td><span class="pet-active">● ACTIVE</span></td></tr>
+<tr><td><strong style="color:var(--green)">Pablo</strong></td><td><span class="pet-active">● ACTIVE</span></td><td><span class="pet-expired">— EXPIRED</span></td></tr>
+<tr><td><strong style="color:var(--green)">Damar</strong></td><td><span class="pet-save">◷ SAVE</span></td><td><span class="pet-active">● ACTIVE</span></td></tr>
+<tr><td><strong style="color:var(--green)">Ideal Classmate</strong></td><td><span class="pet-active">● ACTIVE</span></td><td><span class="pet-expired">— EXPIRED</span></td></tr>
+<tr><td><strong style="color:var(--green)">Shark</strong></td><td><span class="pet-save">◷ SAVE</span></td><td><span class="pet-active">● ACTIVE</span></td></tr>
+</tbody></table></div>
+<p class="rotation-note"><strong style="color:var(--gold)">At hour 2: switch pet activation.</strong><br>Do not activate all six pets at once.</p>
+<div class="panel-sub">
+<h3 style="margin:0 0 8px;color:var(--gold)">Center occupation strategy</h3>
+<div class="row" style="justify-content:flex-start;gap:22px">
+<div><span class="muted" style="font-size:11px">STATS</span><br><strong style="font-size:21px">WARLEGEND</strong><br><span class="muted">Main source of rally stats</span></div>
+<div><span class="muted" style="font-size:11px">LEADER</span><br><strong style="font-size:21px">BABU</strong><br><span class="muted">Rally team leader</span></div>
+</div>
+<p><strong>Objective:</strong> Accumulate Dragon Throne occupation time for Babu using Warlegend's main stats.</p>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><strong>Babu activates pets at +5 minutes.</strong></div></div>
+<div class="step"><span class="num">2</span><div><strong>Warlegend holds his pets until +2 hours.</strong></div></div>
+<div class="step"><span class="num">3</span><div><strong>Partners begin their pet usage after +2 hours.</strong></div></div>
+<div class="step"><span class="num">4</span><div><strong>Once Babu's pets are exhausted, Warlegend moves to the Center.</strong></div></div>
+<div class="step"><span class="num">5</span><div><strong>Warlegend supplies the main stats while Babu leads the rally and accumulates occupation time.</strong></div></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="orders">
+<div class="row"><h2 data-t="orders">03 / Orders</h2><span class="muted" data-t="assignments">Confirmed assignments only</span></div>
+<div class="warning"><strong>TACTICAL BOTTLENECK · THE BUSY-TEAM PROBLEM</strong><p>If both East and South are secured, those teams may remain occupied defending their Aeries. That could leave North and West without a free team to contest them. Securing the first two Aeries does not automatically mean the remaining two can be captured.</p></div>
+<div class="callout"><strong>Command rule:</strong> No automatic rotation is specified. North and West remain unassigned until further instructions are confirmed.</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Location</th><th>Rally leaders</th><th>Objective</th></tr></thead>
+<tbody>
+<tr><td><strong>East — Lethality</strong></td><td>Warlegend + Ideal Classmate</td><td>Secure East first.</td></tr>
+<tr><td><strong>South — Health</strong></td><td>Damar + Pablo</td><td>Secure South.</td></tr>
+<tr><td><strong>Dragon Throne</strong></td><td>Babu + Shark</td><td>Accumulate occupation time.</td></tr>
+<tr><td><strong>North — Defence</strong></td><td>Unassigned</td><td>No confirmed team.</td></tr>
+<tr><td><strong>West — Attack</strong></td><td>Unassigned</td><td>No confirmed team.</td></tr>
+</tbody></table></div>
+<div class="panel-sub">
+<p style="margin:15px 0 0"><a class="text-link" href="flame_dragon_team_orders.html">OPEN THE SEPARATE TEAM ORDERS PAGE ↗</a></p>
+<p class="muted" style="font-size:12px;margin:7px 0 0">Select an individual player to view their confirmed location, responsibility, and any conditional movement instruction.</p>
+</div>
+</section>
+</main>
+</div>
+<div id="plan-b" class="plan-page" hidden>
+<main id="plan-b-main"></main>
+</div>
+<footer>FLAME DRAGON TYRANT · BATTLE COMMAND · VERSION 3 · Based on confirmed battle instructions</footer>
+
+<script>
+const dict={ar:{"KINGSHOT / FLAME DRAGON TYRANT":"KINGSHOT / طاغية تنين اللهب","● BATTLE COMMAND · V3":"● قيادة المعركة · V3","ONE BATTLE.":"معركة واحدة.","FOUR AERIES.":"أربعة أبراج.","Six-hour operation · capture, defend, reinforce.":"عملية مدتها ست ساعات · استولِ ودافع وعزّز.","Total operation · preparation + battle":"مدة العملية · التحضير + المعركة","Independent attribute buff per Aerie":"تعزيز مستقل لكل برج","30 MIN":"30 دقيقة","Buff duration after capture":"مدة التعزيز بعد الاستيلاء","01 · BATTLE MAP":"01 · خريطة المعركة","Battlefield overview":"نظرة عامة على ساحة المعركة","02 · TIMINGS":"02 · التوقيت","Battle schedule":"جدول المعركة","03 · ORDERS":"03 · الأوامر","Team assignments":"توزيع الفرق","01 / Battle Map":"01 / خريطة المعركة","Four independent Aeries + central Dragon Throne":"أربعة أبراج مستقلة + عرش التنين في المركز","East · Lethality":"الشرق · الفتك","South · Health":"الجنوب · الصحة","Dragon Throne / North":"عرش التنين / الشمال","West · Attack":"الغرب · الهجوم","DRAGON THRONE":"عرش التنين","NORTH AERIE":"برج الشمال","WEST AERIE":"برج الغرب","EAST AERIE":"برج الشرق","SOUTH AERIE":"برج الجنوب","+50% DEFENCE":"+50% دفاع","+50% ATTACK":"+50% هجوم","+50% LETHALITY":"+50% فتك","+50% HEALTH":"+50% صحة","UNASSIGNED":"غير معيَّن","Map rule:":"قاعدة الخريطة:","Each Aerie grants its own independent +50% attribute buff for 30 minutes. Capturing one does not grant the bonuses of the other Aeries.":"يمنح كل برج تعزيزًا مستقلًا بنسبة +50% لمدة 30 دقيقة. الاستيلاء على برج لا يمنح تعزيزات الأبراج الأخرى.","02 / Timings":"02 / التوقيت","Fixed six-hour schedule":"جدول ثابت من ست ساعات","Time":"الوقت","Activity":"النشاط","Command note":"ملاحظة القيادة","Preparation phase":"مرحلة التحضير","Prepare for the active battle.":"استعدوا للمعركة الفعلية.","Active battle":"المعركة الفعلية","Capture, defend, reinforce, and contest objectives.":"استولوا ودافعوا وعزّزوا ونافسوا على الأهداف.","Battle rhythm · each active hour has two halves":"إيقاع المعركة · لكل ساعة قتال نصفان","The active battle runs from 01:00 to 06:00. Each hour is divided into an Aerie contesting period and a Protection period.":"تمتد المعركة الفعلية من 01:00 إلى 06:00. تنقسم كل ساعة إلى فترة تنافس على الأبراج وفترة حماية.","Battle hour":"ساعة المعركة","First 30 minutes":"أول 30 دقيقة","Second 30 minutes":"ثاني 30 دقيقة","Aerie contesting":"التنافس على الأبراج","Protection · locked":"الحماية · مغلق","Protection period:":"فترة الحماية:","This is a locked period. Alliance members receive the applicable buffs; the team does not need to actively defend during this time.":"هذه فترة مغلقة. يحصل أعضاء التحالف على التعزيزات المعنية، ولا يحتاج الفريق إلى الدفاع خلالها.","🐾 Pet rotation":"🐾 تناوب الحيوانات الأليفة","Rally leader":"قائد الحشد","0–2 hours":"الساعات 0–2","2–4 hours":"الساعات 2–4","● ACTIVE":"● مفعّل","— EXPIRED":"— منتهٍ","◷ SAVE":"◷ احتفظ","At hour 2: switch pet activation.":"في الساعة 2: بدّلوا تفعيل الحيوانات الأليفة.","Do not activate all six pets at once.":"لا تفعّلوا الحيوانات الستة دفعة واحدة.","Center occupation strategy":"استراتيجية احتلال المركز","STATS":"الإحصاءات","Main source of rally stats":"المصدر الرئيسي لإحصاءات الحشد","LEADER":"القائد","Rally team leader":"قائد فريق الحشد","Objective:":"الهدف:","Accumulate Dragon Throne occupation time for Babu using Warlegend's main stats.":"تجميع وقت احتلال عرش التنين لصالح Babu باستخدام إحصاءات Warlegend الرئيسية.","Babu activates pets at +5 minutes.":"يفعّل Babu حيواناته الأليفة عند الدقيقة +5.","Warlegend holds his pets until +2 hours.":"يحتفظ Warlegend بحيواناته حتى +2 ساعة.","Partners begin their pet usage after +2 hours.":"يبدأ الشركاء استخدام حيواناتهم بعد +2 ساعة.","Once Babu's pets are exhausted, Warlegend moves to the Center.":"عند انتهاء حيوانات Babu، ينتقل Warlegend إلى المركز.","Warlegend supplies the main stats while Babu leads the rally and accumulates occupation time.":"يقدّم Warlegend الإحصاءات الرئيسية بينما يقود Babu الحشد ويجمع وقت الاحتلال.","03 / Orders":"03 / الأوامر","Confirmed assignments only":"التعيينات المؤكدة فقط","TACTICAL BOTTLENECK · THE BUSY-TEAM PROBLEM":"عقبة تكتيكية · مشكلة انشغال الفرق","If both East and South are secured, those teams may remain occupied defending their Aeries. That could leave North and West without a free team to contest them. Securing the first two Aeries does not automatically mean the remaining two can be captured.":"إذا تم تأمين الشرق والجنوب، فقد يبقى الفريقان مشغولين بالدفاع، فلا يتوفر فريق للتنافس على الشمال والغرب. تأمين أول برجين لا يعني تلقائيًا إمكانية الاستيلاء على الآخرين.","Command rule:":"قاعدة القيادة:","No automatic rotation is specified. North and West remain unassigned until further instructions are confirmed.":"لا يوجد تناوب تلقائي. يبقى الشمال والغرب دون تعيين حتى تأكيد تعليمات جديدة.","Location":"الموقع","Rally leaders":"قادة الحشد","Objective":"الهدف","East — Lethality":"الشرق — الفتك","Secure East first.":"أمّنوا الشرق أولًا.","South — Health":"الجنوب — الصحة","Secure South.":"أمّنوا الجنوب.","Dragon Throne":"عرش التنين","Accumulate occupation time.":"اجمعوا وقت الاحتلال.","North — Defence":"الشمال — الدفاع","West — Attack":"الغرب — الهجوم","Unassigned":"غير معيَّن","No confirmed team.":"لا يوجد فريق مؤكد.","OPEN THE SEPARATE TEAM ORDERS PAGE ↗":"افتح صفحة أوامر الفرق المنفصلة ↗","Select an individual player to view their confirmed location, responsibility, and any conditional movement instruction.":"اختر لاعبًا لعرض موقعه المؤكد ومسؤوليته وأي تعليمات تحرك مشروطة.","FLAME DRAGON TYRANT · BATTLE COMMAND · VERSION 3 · Based on confirmed battle instructions":"طاغية تنين اللهب · قيادة المعركة · الإصدار 3 · بناءً على تعليمات المعركة المؤكدة","BABU + SHARK · NORTH FIRST":"BABU + SHARK · الشمال أولًا","PLAN B · NORTH FIRST":"الخطة ب · الشمال أولًا","PLAN B · NORTH AERIE PRIORITY":"الخطة ب · أولوية برج الشمال","Babu and Shark move to North during the Aerie contesting period. The Dragon Throne / Center becomes the major focus later during the Protection period.":"يتحرك Babu وShark إلى الشمال خلال التنافس على الأبراج. ثم يصبح عرش التنين / المركز التركيز الرئيسي خلال فترة الحماية.","Prioritize North with Babu + Shark while Aeries are contested. During Protection, shift the main focus heavily to the Center.":"أعطوا الأولوية للشمال مع Babu + Shark أثناء التنافس. وخلال الحماية، حوّلوا التركيز بقوة إلى المركز.","Center focus during Protection":"التركيز على المركز خلال الحماية","After the North operation, shift the main focus to the Dragon Throne during the Protection period.":"بعد عملية الشمال، حوّلوا التركيز الأساسي إلى عرش التنين خلال فترة الحماية.","Babu + Shark move to North and focus on capturing the North Aerie during the contesting period.":"يتحرك Babu + Shark إلى الشمال للاستيلاء على برج الشمال خلال فترة التنافس.","During Protection, shift focus heavily to the Dragon Throne / Center.":"خلال الحماية، حوّلوا التركيز بقوة إلى عرش التنين / المركز.","Keep the same pet rotation shown below. No pet timing or activation assignments change.":"أبقوا تناوب الحيوانات الأليفة نفسه. لا تغيير في التوقيت أو توزيع التفعيل.","Babu + Shark (later focus)":"Babu + Shark (تركيز لاحق)","Shift focus to the Dragon Throne during the Protection period.":"حوّلوا التركيز إلى عرش التنين خلال فترة الحماية.","Capture and secure North during the Aerie contesting period.":"استولوا على الشمال وأمّنوه خلال فترة التنافس.","Hour 1 · 01:00–02:00":"الساعة 1 · 01:00–02:00","Hour 2 · 02:00–03:00":"الساعة 2 · 02:00–03:00","Hour 3 · 03:00–04:00":"الساعة 3 · 03:00–04:00","Hour 4 · 04:00–05:00":"الساعة 4 · 04:00–05:00","Hour 5 · 05:00–06:00":"الساعة 5 · 05:00–06:00"},
+zh:{"KINGSHOT / FLAME DRAGON TYRANT":"KINGSHOT / 烈焰龙暴君","● BATTLE COMMAND · V3":"● 作战指挥 · V3","ONE BATTLE.":"一场战斗。","FOUR AERIES.":"四座据点。","Six-hour operation · capture, defend, reinforce.":"六小时行动 · 占领、防守、增援。","Total operation · preparation + battle":"总时长 · 准备 + 战斗","Independent attribute buff per Aerie":"每座据点独立属性加成","30 MIN":"30 分钟","Buff duration after capture":"占领后加成持续时间","01 · BATTLE MAP":"01 · 战场地图","Battlefield overview":"战场概览","02 · TIMINGS":"02 · 时间安排","Battle schedule":"战斗时间表","03 · ORDERS":"03 · 作战命令","Team assignments":"队伍分配","01 / Battle Map":"01 / 战场地图","Four independent Aeries + central Dragon Throne":"四座独立据点 + 中央龙之王座","East · Lethality":"东 · 杀伤","South · Health":"南 · 生命","Dragon Throne / North":"龙之王座 / 北","West · Attack":"西 · 攻击","DRAGON THRONE":"龙之王座","NORTH AERIE":"北方据点","WEST AERIE":"西方据点","EAST AERIE":"东方据点","SOUTH AERIE":"南方据点","+50% DEFENCE":"+50% 防御","+50% ATTACK":"+50% 攻击","+50% LETHALITY":"+50% 杀伤","+50% HEALTH":"+50% 生命","UNASSIGNED":"未分配","Map rule:":"地图规则：","Each Aerie grants its own independent +50% attribute buff for 30 minutes. Capturing one does not grant the bonuses of the other Aeries.":"每座据点提供独立的 +50% 属性加成，持续 30 分钟。占领一座不会获得其他据点的加成。","02 / Timings":"02 / 时间安排","Fixed six-hour schedule":"固定六小时时间表","Time":"时间","Activity":"活动","Command note":"指挥说明","Preparation phase":"准备阶段","Prepare for the active battle.":"为正式战斗做准备。","Active battle":"正式战斗","Capture, defend, reinforce, and contest objectives.":"占领、防守、增援并争夺目标。","Battle rhythm · each active hour has two halves":"战斗节奏 · 每小时分为两个半场","The active battle runs from 01:00 to 06:00. Each hour is divided into an Aerie contesting period and a Protection period.":"正式战斗从 01:00 到 06:00。每小时分为据点争夺阶段和保护阶段。","Battle hour":"战斗小时","First 30 minutes":"前 30 分钟","Second 30 minutes":"后 30 分钟","Aerie contesting":"据点争夺","Protection · locked":"保护 · 锁定","Protection period:":"保护阶段：","This is a locked period. Alliance members receive the applicable buffs; the team does not need to actively defend during this time.":"此阶段为锁定状态。联盟成员获得相应加成，队伍无需主动防守。","🐾 Pet rotation":"🐾 宠物轮换","Rally leader":"集结队长","0–2 hours":"0–2 小时","2–4 hours":"2–4 小时","● ACTIVE":"● 启用","— EXPIRED":"— 已结束","◷ SAVE":"◷ 保留","At hour 2: switch pet activation.":"第 2 小时：切换宠物启用。","Do not activate all six pets at once.":"不要同时启用全部六只宠物。","Center occupation strategy":"中央占领策略","STATS":"属性","Main source of rally stats":"集结属性的主要来源","LEADER":"队长","Rally team leader":"集结队队长","Objective:":"目标：","Accumulate Dragon Throne occupation time for Babu using Warlegend's main stats.":"利用 Warlegend 的主要属性，为 Babu 累积龙之王座占领时间。","Babu activates pets at +5 minutes.":"Babu 在 +5 分钟时启用宠物。","Warlegend holds his pets until +2 hours.":"Warlegend 将宠物保留到 +2 小时。","Partners begin their pet usage after +2 hours.":"搭档在 +2 小时后开始使用宠物。","Once Babu's pets are exhausted, Warlegend moves to the Center.":"Babu 的宠物用完后，Warlegend 转移到中央。","Warlegend supplies the main stats while Babu leads the rally and accumulates occupation time.":"Warlegend 提供主要属性，Babu 带领集结并累积占领时间。","03 / Orders":"03 / 作战命令","Confirmed assignments only":"仅限已确认的分配","TACTICAL BOTTLENECK · THE BUSY-TEAM PROBLEM":"战术瓶颈 · 队伍占用问题","If both East and South are secured, those teams may remain occupied defending their Aeries. That could leave North and West without a free team to contest them. Securing the first two Aeries does not automatically mean the remaining two can be captured.":"若东、南两处均已守住，这两队可能忙于防守，导致北、西没有空闲队伍争夺。守住前两座并不代表能拿下其余两座。","Command rule:":"指挥规则：","No automatic rotation is specified. North and West remain unassigned until further instructions are confirmed.":"未规定自动轮换。在确认新指令前，北、西保持未分配。","Location":"地点","Rally leaders":"集结队长","Objective":"目标","East — Lethality":"东 — 杀伤","Secure East first.":"优先守住东方。","South — Health":"南 — 生命","Secure South.":"守住南方。","Dragon Throne":"龙之王座","Accumulate occupation time.":"累积占领时间。","North — Defence":"北 — 防御","West — Attack":"西 — 攻击","Unassigned":"未分配","No confirmed team.":"暂无确认队伍。","OPEN THE SEPARATE TEAM ORDERS PAGE ↗":"打开单独的队伍命令页面 ↗","Select an individual player to view their confirmed location, responsibility, and any conditional movement instruction.":"选择玩家以查看其确认的位置、职责和条件性移动指令。","FLAME DRAGON TYRANT · BATTLE COMMAND · VERSION 3 · Based on confirmed battle instructions":"烈焰龙暴君 · 作战指挥 · 第 3 版 · 依据已确认的作战指令","BABU + SHARK · NORTH FIRST":"BABU + SHARK · 北方优先","PLAN B · NORTH FIRST":"方案 B · 北方优先","PLAN B · NORTH AERIE PRIORITY":"方案 B · 北方据点优先","Babu and Shark move to North during the Aerie contesting period. The Dragon Throne / Center becomes the major focus later during the Protection period.":"据点争夺阶段 Babu 和 Shark 前往北方。随后在保护阶段，龙之王座 / 中央成为主要重心。","Prioritize North with Babu + Shark while Aeries are contested. During Protection, shift the main focus heavily to the Center.":"争夺期间由 Babu + Shark 优先拿北方。保护阶段将主要力量转向中央。","Center focus during Protection":"保护阶段重点进攻中央","After the North operation, shift the main focus to the Dragon Throne during the Protection period.":"北方行动结束后，在保护阶段将重心转向龙之王座。","Babu + Shark move to North and focus on capturing the North Aerie during the contesting period.":"Babu + Shark 前往北方，在争夺阶段集中占领北方据点。","During Protection, shift focus heavily to the Dragon Throne / Center.":"保护阶段将主要力量集中到龙之王座 / 中央。","Keep the same pet rotation shown below. No pet timing or activation assignments change.":"宠物轮换保持不变，使用时间和人员安排均不调整。","Babu + Shark (later focus)":"Babu + Shark（后续重点）","Shift focus to the Dragon Throne during the Protection period.":"保护阶段将重心转向龙之王座。","Capture and secure North during the Aerie contesting period.":"在争夺阶段占领并守住北方。","Hour 1 · 01:00–02:00":"第 1 小时 · 01:00–02:00","Hour 2 · 02:00–03:00":"第 2 小时 · 02:00–03:00","Hour 3 · 03:00–04:00":"第 3 小时 · 03:00–04:00","Hour 4 · 04:00–05:00":"第 4 小时 · 04:00–05:00","Hour 5 · 05:00–06:00":"第 5 小时 · 05:00–06:00"}};
+const ui={en:{planA:'PLAN A',planB:'PLAN B',light:'☀ Light mode',dark:'☾ Dark mode'},ar:{planA:'الخطة أ',planB:'الخطة ب',light:'☀ الوضع الفاتح',dark:'☾ الوضع الداكن'},zh:{planA:'方案 A',planB:'方案 B',light:'☀ 浅色模式',dark:'☾ 深色模式'}};
+const originals=new Map();
+function translatePage(code){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;while((n=walker.nextNode())){
+  if(n.parentElement.closest('script,style,.controls,.plan-switch,.sensei'))continue;
+  if(!originals.has(n))originals.set(n,n.nodeValue);
+  const raw=originals.get(n),key=raw.replace(/\s+/g,' ').trim();
+  if(!key)continue;
+  let out=(dict[code]&&dict[code][key])||key;
+  /* keep times and ranges left-to-right inside Arabic */
+  if(code==='ar')out=out.replace(/\+?\d[\d:]*(?:–\d[\d:]*)?%?/g,'\u2066$&\u2069');
+  n.nodeValue=raw.match(/^\s*/)[0]+out+raw.match(/\s*$/)[0];
+ }
+}
+let lang='en';
+function showPlan(which){document.getElementById('plan-a').hidden=which!=='a';document.getElementById('plan-b').hidden=which!=='b';document.getElementById('plan-a-btn').classList.toggle('active',which==='a');document.getElementById('plan-b-btn').classList.toggle('active',which==='b');}
+function toggleTheme(){document.body.classList.toggle('light');updateThemeLabel();}
+function updateThemeLabel(){document.getElementById('theme-toggle').textContent=document.body.classList.contains('light')?ui[lang].dark:ui[lang].light;}
+function setLang(code){lang=code;document.documentElement.lang=code;document.documentElement.dir=code==='ar'?'rtl':'ltr';
+['en','ar','zh'].forEach(x=>document.getElementById('lang-'+x).classList.toggle('active',x===code));
+document.getElementById('plan-a-btn').textContent=ui[code].planA;document.getElementById('plan-b-btn').textContent=ui[code].planB;
+translatePage(code);
+updateThemeLabel();
+}
+function makePlanB(){
+ const source=document.querySelector('#plan-a main');
+ const clone=source.cloneNode(true); clone.id='plan-b-main';
+ const all=clone.querySelectorAll('*');
+ all.forEach(el=>{if(el.children.length===0 && el.textContent.trim()==='BABU + SHARK')el.textContent='BABU + SHARK · NORTH FIRST';});
+ // Map changes: assign North, and show Center as a later objective.
+ const svgTexts=clone.querySelectorAll('svg.map text');
+ svgTexts.forEach(t=>{if(t.textContent.trim()==='UNASSIGNED' && t.parentElement.textContent.includes('NORTH AERIE'))t.textContent='BABU + SHARK';if(t.textContent.trim()==='BABU + SHARK' && t.parentElement.textContent.includes('DRAGON THRONE'))t.textContent='LATER · PROTECTION';});
+ const rows=clone.querySelectorAll('#orders tbody tr');
+ if(rows.length>=5){
+   rows[2].children[1].textContent='Babu + Shark (later focus)';
+   rows[2].children[2].textContent='Shift focus to the Dragon Throne during the Protection period.';
+   rows[3].children[1].textContent='Babu + Shark';
+   rows[3].children[2].textContent='Capture and secure North during the Aerie contesting period.';
+ }
+ const warning=clone.querySelector('.warning');
+ if(warning){warning.innerHTML='<strong>PLAN B · NORTH AERIE PRIORITY</strong><p>Babu and Shark move to North during the Aerie contesting period. The Dragon Throne / Center becomes the major focus later during the Protection period.</p>';}
+ const callouts=clone.querySelectorAll('#orders .callout');
+ if(callouts[0])callouts[0].innerHTML='<strong>Command rule:</strong> Prioritize North with Babu + Shark while Aeries are contested. During Protection, shift the main focus heavily to the Center.';
+ const strategy=clone.querySelector('#timings .panel-sub:last-child');
+ if(strategy){
+   strategy.querySelector('h3').textContent='Center focus during Protection';
+   const p=strategy.querySelector('p');p.innerHTML='<strong>Objective:</strong> After the North operation, shift the main focus to the Dragon Throne during the Protection period.';
+   const steps=strategy.querySelectorAll('.step');
+   const texts=[
+   'Babu + Shark move to North and focus on capturing the North Aerie during the contesting period.',
+   'During Protection, shift focus heavily to the Dragon Throne / Center.',
+   'Keep the same pet rotation shown below. No pet timing or activation assignments change.'
+   ];
+   const box=strategy.querySelector('.steps');box.innerHTML='';
+   texts.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML='<span class="num">'+(i+1)+'</span><div><strong>'+s+'</strong></div>';box.appendChild(d);});
+ }
+ // Add plan marker to page title.
+ const title=clone.querySelector('#battle-map .row');
+ if(title){const tag=document.createElement('span');tag.className='plan-tag';tag.textContent='PLAN B · NORTH FIRST';title.appendChild(tag);}
+ document.getElementById('plan-b-main').replaceWith(clone);
+}
+makePlanB();
+</script>
+</body></html>
