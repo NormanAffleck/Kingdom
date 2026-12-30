@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>TVT | Battle Command</title><meta name="claude:search" content="Interactive Kingshot TVT battle command for the VIP and TVT alliances against KKK and K27. Switch between Plan A defend, Plan B attack and Plan C all in, see the battlefield map, find your rally assignment, copy orders and read pet rotation. English, Arabic and Chinese."><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#091321;color:#e9eff8;font:16px system-ui,sans-serif}header,main{max-width:1000px;margin:auto;padding:24px}header{padding-top:36px}small,.muted{color:#a3b5cc}h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:16px 0;letter-spacing:-.06em}h1 span,.gold{color:#f6cd76}h2{margin:0 0 14px;font-size:24px}h3{margin:0}p{margin:8px 0}button,select{font:inherit;color:inherit;background:#1b2b40;border:1px solid #40516a;border-radius:10px;padding:12px;cursor:pointer}button:hover,button:focus-visible{border-color:#f6cd76}button[aria-pressed=true]{background:#f6cd76;color:#142033;border-color:#f6cd76;font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;letter-spacing:.13em;font-weight:800}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px}.hero .crest{font-size:75px;filter:drop-shadow(0 0 25px #f6cd7640)}.stats,.tabs,.rosters,.buffs,.phases{display:grid;gap:10px}.stats{grid-template-columns:repeat(3,1fr);margin-top:24px}.stats div,.panel,.rosters div,.buffs div,.phases div{background:#111f31;border:1px solid #2a3b51;border-radius:14px;padding:16px}.stats strong{display:block;font-size:28px;color:#f6cd76}.panel{margin-bottom:18px;padding:22px}.tabs{grid-template-columns:repeat(3,1fr);position:sticky;top:0;background:#091321;padding:10px 0;z-index:3}.tabs button{font-weight:700}.tabs small{display:block;font-size:11px;color:inherit}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:12px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.map{width:100%;display:block;max-height:570px}.map text{font-family:system-ui,sans-serif}.route{stroke-dasharray:7 9;animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-32}}@media(prefers-reduced-motion:reduce){.route{animation:none}}.steps{display:grid;gap:8px;margin-top:14px}.step{display:flex;align-items:center;gap:12px;background:#192a3e;padding:12px;border-radius:10px;font-weight:700}.num{background:#f6cd76;color:#152237;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex-shrink:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rosters,.phases{grid-template-columns:1fr 1fr}.rosters div:first-child{border-top:3px solid #68aaff}.rosters div:last-child{border-top:3px solid #4ed7aa}.rosters p{line-height:1.7}.buffs{grid-template-columns:repeat(4,1fr)}.buffs div{text-align:center;padding:12px 4px}.buffs strong{display:block;color:#f6cd76;font-size:25px}.phases strong{display:block;font-size:21px;margin:9px 0}.bar{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0}.bar span{padding:12px 4px;text-align:center;border-radius:8px;font-weight:800}.blue{background:#244a79;color:#dcecff}.green{background:#174b40;color:#c2ffe9}.assignment{font-size:22px;font-weight:800;margin-top:12px;color:#f6cd76}footer{max-width:1000px;margin:auto;padding:12px 24px 35px;font-size:12px;color:#a3b5cc}.copy{font-size:13px}.status{font-size:13px;color:#f6cd76}select{max-width:100%}@media(max-width:520px){header,main{padding:14px}.panel{padding:13px}.hero .crest{font-size:42px}.stats div{padding:10px}.stats strong{font-size:23px}.stats small{font-size:11px}.tabs button{padding:9px 4px}.rosters div,.phases div{padding:10px}.buffs strong{font-size:21px}.map{margin:0 -4px;width:calc(100% + 8px)}}@media print{body{background:white;color:black}.panel,.stats div,.rosters div,.buffs div,.phases div,.step{background:#eef3fa;color:#102030}button,select,.tabs{display:none}.route{animation:none}}
+ .petgrid{display:grid;grid-template-columns:minmax(90px,1fr) repeat(3,1fr);gap:7px;align-items:stretch}.petgrid>div{padding:12px 6px;border-radius:8px;text-align:center;background:#192a3e}.petgrid .active{background:#18563f;color:#d0ffe7;border:1px solid #4ed7aa;font-weight:800}.petgrid .save{border:1px dashed #f6cd76;color:#f6cd76}.petgrid .expired{color:#a3b5cc;opacity:.7}.petgrid .name{text-align:start;font-weight:800}.petgrid small{display:block}details{margin-top:18px;border-top:1px solid #40516a;padding-top:12px}summary{cursor:pointer;color:#f6cd76;font-weight:700}details p{line-height:1.8;color:#d4dfed} .lang{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}.lang button{padding:8px 14px} [dir=rtl] h1{letter-spacing:0}[dir=rtl] .map{direction:ltr} @media(max-width:520px){.petgrid{font-size:12px}.petgrid>div{padding:10px 3px}}   /* ── SENSEI NORMAN (Gojo-style) ── */
+  .sensei {
+    position: fixed;
+    bottom: 18px; left: 18px;
+    z-index: 1000;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 3px;
+    animation: senseiFloat 3.6s ease-in-out infinite;
+    filter: drop-shadow(0 3px 10px rgba(37,99,200,0.22));
+    cursor: default; user-select: none;
+  }
+  .sensei-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d2b55 100%);
+    border: 2.5px solid #f5c842;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 3px rgba(245,200,66,0.18), 0 0 16px rgba(100,100,255,0.2);
+    transition: transform 0.2s;
+    overflow: hidden;
+    position: relative;
+  }
+  .sensei-avatar:hover { transform: scale(1.12) rotate(-5deg); }
+  /* Gojo SVG face */
+  .sensei-avatar svg { width: 40px; height: 40px; }
+  .sensei-label {
+    font-size: 8px; font-weight: 700; letter-spacing: 0.1em;
+    color: #f5c842; text-transform: uppercase;
+    background: #0d2b55; padding: 2px 6px;
+    border-radius: 99px; border: 1px solid rgba(245,200,66,0.35);
+    white-space: nowrap;
+  }
+  @keyframes senseiFloat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+
+.sensei{direction:ltr;pointer-events:none}.sensei-avatar{pointer-events:auto}.sensei-label{font-family:system-ui,sans-serif;font-size:9px}.sensei-avatar{width:56px;height:56px}@media(max-width:640px){.sensei{bottom:12px;left:12px}.sensei-avatar{width:46px;height:46px}.sensei-avatar svg{width:35px;height:35px}}@media(prefers-reduced-motion:reduce){.sensei{animation:none}}
+
+/* ─────────────────────────────────────────────────────────────
+   VISUAL REDESIGN — COMMAND DECK / OBSIDIAN & CHAMPAGNE
+   Keeps the existing battle logic, translations and interactions.
+───────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:dark;
+  --bg:#070d18;
+  --surface:#101b2b;
+  --surface-2:#142338;
+  --line:rgba(161,184,214,.17);
+  --gold:#f3d18a;
+  --gold-bright:#ffe7ad;
+  --ink:#edf3fc;
+  --muted:#9aabc2;
+  --blue:#75baff;
+  --green:#55dfb0;
+  --red:#ff7f91;
+  --orange:#ffb66d;
+}
+html{background:var(--bg)}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(68,104,158,.27),transparent 47%),
+    radial-gradient(ellipse at 100% 35%,rgba(30,89,91,.12),transparent 34%),
+    linear-gradient(180deg,#091321 0%,#070d18 55%,#090f1b 100%);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.005em;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.17;
+  background-image:linear-gradient(rgba(183,202,228,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(183,202,228,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+header,main,footer{max-width:1080px}
+header{padding-top:42px;padding-bottom:25px}
+.top{
+  color:#9eafc6;font-size:10px;letter-spacing:.2em;
+  border-bottom:1px solid var(--line);padding-bottom:15px;
+}
+.top .gold{color:var(--gold-bright)}
+.lang{margin-top:18px}
+.lang button{
+  background:rgba(18,31,49,.78);border:1px solid var(--line);
+  color:#b8c7da;border-radius:999px;padding:8px 15px;font-size:12px;
+  transition:.2s ease;
+}
+.lang button:hover{border-color:rgba(243,209,138,.65);color:var(--gold-bright);transform:translateY(-1px)}
+.lang button[aria-pressed=true]{background:linear-gradient(135deg,#f8dfaa,#c99d55);color:#172235;border-color:#f8dfaa;box-shadow:0 5px 18px #d5ad6233}
+.hero{align-items:center;gap:28px;padding:32px 0 8px}
+h1{
+  font-size:clamp(42px,7.6vw,82px);line-height:.91;
+  letter-spacing:-.075em;font-weight:900;margin:18px 0 20px;
+  text-shadow:0 8px 40px rgba(0,0,0,.25);
+}
+h1 span,.gold{color:var(--gold-bright)}
+.hero p{font-size:clamp(15px,2vw,19px);letter-spacing:.025em}
+.hero .crest{
+  font-size:clamp(76px,12vw,132px);line-height:1;
+  color:var(--gold);filter:drop-shadow(0 0 18px #e8c47b40);
+  position:relative;padding:18px 26px;
+}
+.hero .crest:before{
+  content:"";position:absolute;inset:0;border:1px solid #e8c47b3d;
+  border-radius:50%;background:radial-gradient(circle,#d8b46d18,transparent 68%);
+  box-shadow:inset 0 0 35px #e8c47b0d,0 0 55px #e8c47b0b;
+}
+.stats{gap:12px;margin-top:30px}
+.stats div{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,rgba(23,39,60,.94),rgba(12,23,38,.96));
+  border:1px solid var(--line);border-radius:16px;padding:17px 20px;
+  box-shadow:0 12px 28px rgba(0,0,0,.16);
+}
+.stats div:after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+}
+.stats strong{font-size:34px;color:var(--gold-bright);letter-spacing:-.05em}
+.stats small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9eafc6}
+.panel{
+  position:relative;margin:0 0 18px;padding:25px;
+  background:linear-gradient(145deg,rgba(18,31,49,.96),rgba(11,21,35,.98));
+  border:1px solid rgba(145,171,205,.18);border-radius:19px;
+  box-shadow:0 18px 42px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);
+}
+.panel:before{
+  content:"";position:absolute;left:25px;right:25px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#e7c77e65,transparent);
+}
+h2{font-size:clamp(19px,2.5vw,25px);letter-spacing:-.035em;font-weight:800}
+h3{letter-spacing:-.02em}
+.muted,small{color:var(--muted)}
+button,select{
+  background:linear-gradient(180deg,#1b2b42,#142338);
+  border:1px solid rgba(151,176,209,.24);border-radius:11px;
+  padding:11px 14px;color:#e8eff9;
+  box-shadow:0 3px 10px rgba(0,0,0,.12);
+  transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+button:hover,button:focus-visible,select:hover{
+  border-color:#e8c77e99;box-shadow:0 5px 18px rgba(0,0,0,.2);outline:none;
+}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{
+  background:linear-gradient(135deg,#f8dfaa,#c99d55);
+  color:#142033;border-color:#ffe7ad;font-weight:850;
+  box-shadow:0 5px 18px #d5ad6230,inset 0 1px #fff6d6;
+}
+select{min-width:190px}
+.tabs{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  position:sticky;top:0;z-index:5;
+  padding:12px 0;margin:0 0 18px;
+  background:linear-gradient(180deg,rgba(7,13,24,.97),rgba(7,13,24,.88));
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(154,177,207,.13);
+}
+.tabs button{
+  min-height:58px;text-align:left;padding:11px 16px;
+  border-radius:13px;font-weight:800;letter-spacing:-.015em;
+}
+.tabs button small{display:block;font-size:10px;letter-spacing:.08em;margin-top:3px;opacity:.78}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#f8dfaa,#c99d55);color:#172235}
+.tabs button[aria-pressed=true] small{color:#344052}
+.legend{gap:18px;color:#b7c5d7;font-size:12px;letter-spacing:.025em}
+.dot{width:9px;height:9px;box-shadow:0 0 9px currentColor}
+.map{
+  max-height:620px;border:1px solid rgba(150,176,209,.2);
+  border-radius:16px;background:#0a1524;
+  box-shadow:inset 0 0 35px rgba(0,0,0,.2),0 12px 25px rgba(0,0,0,.14);
+}
+.steps{gap:10px;margin-top:18px}
+.step{
+  position:relative;min-height:56px;gap:14px;padding:13px 15px;
+  background:linear-gradient(100deg,rgba(30,48,72,.92),rgba(17,31,49,.92));
+  border:1px solid rgba(145,171,205,.12);border-radius:12px;
+  font-size:14px;line-height:1.5;
+}
+.num{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(145deg,#ffe8b3,#c99d55);
+  color:#172235;font-size:13px;font-weight:900;
+  box-shadow:0 3px 10px #d8b56a2b;
+}
+.rosters,.phases{gap:12px}
+.rosters div,.phases div{
+  background:linear-gradient(145deg,rgba(23,39,60,.95),rgba(13,25,41,.96));
+  border:1px solid var(--line);border-radius:14px;padding:17px;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.rosters div:first-child{border-top:2px solid var(--blue)}
+.rosters div:last-child{border-top:2px solid var(--green)}
+.rosters p{line-height:1.85;color:#c4d0df}
+.buffs{gap:10px}
+.buffs div{
+  background:linear-gradient(160deg,#1b2c43,#101d30);
+  border:1px solid var(--line);border-radius:13px;padding:14px 5px;
+}
+.buffs strong{font-size:27px;color:var(--gold-bright)}
+.phases strong{font-size:22px;color:var(--gold-bright);margin:9px 0}
+.bar{gap:6px}
+.bar span{border:1px solid #ffffff13;padding:13px 5px;letter-spacing:.035em}
+.blue{background:linear-gradient(135deg,#28558b,#193b66);color:#e2f0ff}
+.green{background:linear-gradient(135deg,#17644e,#124637);color:#d2ffed}
+.assignment{
+  font-size:clamp(19px,3vw,25px);letter-spacing:-.035em;
+  color:var(--gold-bright);text-shadow:0 2px 18px #e5c47722;
+}
+.petgrid{gap:8px}
+.petgrid>div{
+  background:linear-gradient(145deg,#1a2b42,#132237);
+  border:1px solid rgba(145,171,205,.1);border-radius:10px;
+  font-size:13px;
+}
+.petgrid .active{background:linear-gradient(135deg,#17684e,#124a3a);border:1px solid #55dfb0;color:#dcfff1}
+.petgrid .save{background:linear-gradient(135deg,#3a3020,#24251f);border:1px dashed #e4bd70;color:#f5d796}
+.petgrid .expired{background:#111c2b;color:#8292a8;opacity:.75}
+details{border-top:1px solid var(--line);padding-top:16px}
+summary{color:var(--gold-bright);letter-spacing:.01em}
+details p{line-height:1.9;color:#c2cfdf}
+.copy{font-size:12px}
+.status{color:var(--green);font-weight:700}
+footer{padding-top:22px;color:#8293aa;letter-spacing:.025em}
+.sensei{filter:drop-shadow(0 5px 16px rgba(70,128,220,.3))}
+.sensei-avatar{
+  background:linear-gradient(145deg,#142b4c,#0b1529 68%,#182e4b);
+  border:2px solid #f3d18a;
+  box-shadow:0 0 0 4px rgba(243,209,138,.1),0 0 24px rgba(88,143,218,.22);
+}
+.sensei-label{
+  color:#ffe7ad;background:linear-gradient(135deg,#152b49,#0b172b);
+  border:1px solid #f3d18a65;box-shadow:0 4px 12px #0005;
+}
+.route{stroke-dasharray:8 8;animation:move 1.35s linear infinite}
+@keyframes move{to{stroke-dashoffset:-32}}
+@media(max-width:650px){
+  header{padding-top:25px}
+  .hero{padding-top:24px}
+  .hero .crest{padding:12px 16px}
+  .panel{padding:18px;border-radius:15px}
+  .panel:before{left:18px;right:18px}
+  .tabs button{min-height:54px;padding:9px 10px;font-size:13px}
+  .step{font-size:13px}
+  .stats div{padding:13px}
+}
+@media(max-width:520px){
+  header,main{padding-left:14px;padding-right:14px}
+  .hero .crest{font-size:46px}
+  .stats strong{font-size:26px}
+  .stats small{font-size:9px}
+  .rosters div,.phases div{padding:13px}
+  .buffs strong{font-size:23px}
+  .lang button{padding:7px 11px}
+  .tabs{gap:7px}
+  .tabs button{padding:8px 7px;font-size:12px}
+  .tabs button small{font-size:9px}
+  .petgrid{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:white;color:#102030}
+  .panel,.stats div,.rosters div,.buffs div,.phases div,.step,.petgrid>div{background:#eef3fa;color:#102030;box-shadow:none}
+  .panel{border:1px solid #ccd5e0}
+}
+
+
+/* ═════════════════════════════════════════════════════════════
+   BATTLE COMMAND — SECOND DESIGN PASS
+   A more distinctive war-room identity: midnight steel,
+   luminous alliance colours, antique gold and map-room details.
+═════════════════════════════════════════════════════════════ */
+:root{
+  --night:#050a13;
+  --navy:#0a1423;
+  --steel:#14243a;
+  --steel-hi:#1a304a;
+  --gold:#e8bd70;
+  --gold-light:#ffe3a3;
+  --blue:#72baff;
+  --teal:#4ce0b2;
+  --ruby:#ff7188;
+  --amber:#ffad61;
+  --muted:#9baec5;
+}
+html{background:var(--night);scroll-padding-top:90px}
+body{
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 72% 42% at 50% -12%,rgba(65,111,169,.30),transparent 72%),
+    radial-gradient(ellipse 40% 35% at 100% 48%,rgba(31,115,104,.10),transparent 75%),
+    radial-gradient(ellipse 36% 35% at 0% 68%,rgba(49,91,145,.10),transparent 75%),
+    linear-gradient(180deg,#081321 0%,#050a13 66%,#08111d 100%);
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+}
+header,main,footer{max-width:1120px}
+header{padding:34px 30px 30px;position:relative}
+header:after{
+  content:"";display:block;height:1px;margin-top:30px;
+  background:linear-gradient(90deg,transparent,rgba(232,189,112,.48),rgba(114,186,255,.25),transparent);
+}
+.top{
+  position:relative;padding:0 0 14px;
+  font-size:10px;letter-spacing:.22em;color:#b0c0d3;
+}
+.top:before{
+  content:"";display:inline-block;width:7px;height:7px;margin-right:10px;
+  border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);
+}
+.top .gold{color:var(--gold-light)}
+.lang{position:absolute;right:30px;top:61px;z-index:2}
+.lang button{
+  font-size:11px;font-weight:750;letter-spacing:.025em;
+  background:rgba(9,19,33,.9);border:1px solid rgba(151,180,213,.22);
+  border-radius:7px;padding:8px 12px;color:#aebed1;
+}
+.lang button[aria-pressed=true]{
+  background:linear-gradient(135deg,#ffe6ad,#c99a50);
+  color:#142033;border-color:#ffe6ad;box-shadow:0 0 20px #e8bd7024;
+}
+.hero{
+  min-height:260px;align-items:center;padding:54px 34px 34px;
+  margin:22px 0 0;position:relative;overflow:hidden;
+  border:1px solid rgba(144,174,211,.18);border-radius:23px;
+  background:
+    linear-gradient(105deg,rgba(13,28,48,.98) 0%,rgba(11,24,41,.92) 55%,rgba(17,37,57,.72) 100%),
+    radial-gradient(circle at 85% 45%,#e8bd7018,transparent 34%);
+  box-shadow:0 28px 70px #0005,inset 0 1px #ffffff0a;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+  background:
+    linear-gradient(125deg,transparent 0 56%,#9bb8d00a 56.2% 56.5%,transparent 56.7%),
+    repeating-linear-gradient(135deg,transparent 0 23px,#a9c2dc08 24px 25px,transparent 26px 48px);
+  mask-image:linear-gradient(90deg,transparent,black);
+}
+.hero:after{
+  content:"STRATEGY  /  COORDINATION  /  VICTORY";
+  position:absolute;left:34px;bottom:18px;
+  color:#91a8c2;font-size:9px;font-weight:800;letter-spacing:.25em;opacity:.75;
+}
+.hero>div:first-child{position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(46px,7.4vw,86px);line-height:.86;
+  letter-spacing:-.085em;font-weight:950;margin:12px 0 22px;
+  text-shadow:0 9px 35px #0007;
+}
+.hero h1>span:first-child{color:#f0f4fa}
+.hero h1>span:nth-child(2){color:var(--gold-light)}
+.hero p{font-size:clamp(14px,1.7vw,18px);font-weight:750;letter-spacing:.04em}
+.hero .crest{
+  flex-shrink:0;font-size:clamp(95px,14vw,158px);
+  width:205px;height:205px;display:grid;place-items:center;
+  color:var(--gold-light);padding:0;margin-right:12px;
+  filter:drop-shadow(0 10px 22px #e8bd7038);
+}
+.hero .crest:before{
+  inset:13px;border-radius:50%;
+  border:1px solid #e8bd7066;
+  background:
+    radial-gradient(circle,#e8bd701b 0 35%,transparent 68%),
+    repeating-conic-gradient(from 0deg,#e8bd7010 0deg 1deg,transparent 1deg 15deg);
+  box-shadow:0 0 0 8px #e8bd7008,0 0 0 9px #e8bd7028,inset 0 0 40px #e8bd7012;
+}
+.stats{gap:13px;margin-top:18px}
+.stats div{
+  min-height:92px;padding:16px 20px 15px 23px;
+  border-radius:13px;background:linear-gradient(135deg,#14263c,#0d1a2c);
+  border:1px solid rgba(139,170,207,.2);
+  box-shadow:0 13px 26px #0003,inset 0 1px #ffffff08;
+}
+.stats div:after{width:3px;background:linear-gradient(180deg,var(--gold-light),#e8bd7020)}
+.stats strong{font-size:37px;line-height:1.05;color:var(--gold-light)}
+.stats small{font-size:10px;letter-spacing:.17em;font-weight:800}
+main{padding:4px 30px 20px}
+.panel{
+  padding:25px 27px;margin:0 0 17px;
+  border-radius:17px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(17,32,51,.97),rgba(9,20,34,.98));
+  border:1px solid rgba(137,168,205,.19);
+  box-shadow:0 17px 42px #0003,inset 0 1px #ffffff08;
+}
+.panel:before{
+  left:27px;right:27px;height:1px;
+  background:linear-gradient(90deg,transparent,#e8bd706b 22%,#7db4e34d 72%,transparent);
+}
+.panel h2{
+  font-size:clamp(19px,2.1vw,23px);font-weight:850;
+  letter-spacing:-.045em;margin-bottom:15px;color:#f0f5fc;
+}
+.panel h2:before{
+  content:"";display:inline-block;width:5px;height:19px;
+  margin:0 11px 0 0;vertical-align:-3px;border-radius:5px;
+  background:linear-gradient(180deg,var(--gold-light),#a97835);
+  box-shadow:0 0 12px #e8bd7030;
+}
+.panel .row h2{margin:0}
+#player{
+  min-width:210px;background-color:#0c192a;
+  border:1px solid #7892b044;color:#f3f6fb;
+}
+#assignment{
+  margin-top:18px;padding:14px 17px;
+  border-left:3px solid var(--gold);
+  background:linear-gradient(90deg,#e8bd7012,transparent 85%);
+  border-radius:0 10px 10px 0;
+}
+.assignment{font-size:clamp(19px,2.7vw,25px);font-weight:900}
+#job{padding-left:20px;font-size:13px}
+.tabs{
+  position:sticky;top:0;z-index:20;
+  padding:13px 0 16px;margin:0 0 17px;gap:10px;
+  background:linear-gradient(180deg,rgba(5,10,19,.97),rgba(5,10,19,.9));
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(146,175,208,.16);
+}
+.tabs button{
+  min-height:66px;position:relative;overflow:hidden;
+  padding:12px 17px;border-radius:12px;text-align:left;
+  background:linear-gradient(145deg,#14263b,#0d1a2c);
+  border:1px solid rgba(143,171,203,.23);
+  color:#eaf1f9;font-size:15px;font-weight:900;
+  box-shadow:0 8px 22px #0002;
+}
+.tabs button:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:#6f8ba9;
+}
+.tabs button[data-plan="A"]:before{background:var(--teal)}
+.tabs button[data-plan="B"]:before{background:var(--blue)}
+.tabs button[data-plan="C"]:before{background:var(--ruby)}
+.tabs button[aria-pressed=true]{
+  background:linear-gradient(120deg,#f8dfa0,#c99b53);
+  border-color:#ffe8b4;color:#172338;
+  box-shadow:0 8px 25px #e8bd7025,inset 0 1px #fff8df;
+}
+.tabs button[aria-pressed=true]:before{background:#fff1c9;width:4px}
+.tabs button small{margin-top:5px;font-size:10px;letter-spacing:.11em;text-transform:uppercase}
+.tabs button[aria-pressed=true] small{color:#35445a}
+.legend{gap:17px 20px;margin:17px 0 14px;font-size:11px;font-weight:800;letter-spacing:.06em}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;margin:0;box-shadow:0 0 10px currentColor}
+.map{
+  max-height:650px;margin:0 auto;
+  border:1px solid rgba(137,169,206,.24);
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 50% 50%,#1a2c40,#091523 72%);
+  box-shadow:inset 0 0 55px #0005,0 12px 28px #0003;
+}
+.steps{gap:9px;margin-top:17px}
+.step{
+  min-height:58px;padding:13px 16px;border-radius:11px;
+  background:linear-gradient(100deg,#192d45,#102036 76%);
+  border:1px solid rgba(130,160,195,.15);
+  border-left:2px solid rgba(232,189,112,.55);
+  font-size:13px;font-weight:650;line-height:1.55;
+  box-shadow:0 5px 14px #0002;
+}
+.num{
+  width:31px;height:31px;border-radius:9px;
+  background:linear-gradient(145deg,#ffe9b6,#c99a50);
+  color:#172338;font-weight:950;font-size:13px;
+}
+.copy{
+  border:1px solid #e8bd7070;
+  background:linear-gradient(135deg,#26364a,#17263a);
+  color:var(--gold-light);font-weight:850;letter-spacing:.025em;
+  padding:10px 15px;
+}
+.copy:hover{background:linear-gradient(135deg,#f8dfa0,#c99b53);color:#142033}
+.status{padding:5px 0;color:var(--teal);font-weight:800}
+details{
+  margin-top:17px;padding:13px 15px 3px;
+  border:1px solid rgba(133,163,196,.13);
+  border-radius:10px;background:#0b1828;
+}
+summary{font-size:12px;font-weight:850;letter-spacing:.035em;color:var(--gold-light)}
+details p{font-size:13px;line-height:1.85;color:#bdcadd;padding:3px 0 8px}
+.buffs{gap:9px;margin-top:16px}
+.buffs div{
+  padding:16px 7px;border-radius:12px;
+  background:linear-gradient(160deg,#1a3048,#0e1d30);
+  border:1px solid rgba(143,174,208,.18);
+  box-shadow:inset 0 1px #ffffff08,0 7px 17px #0002;
+}
+.buffs div:nth-child(1){border-bottom:2px solid #6b9fd0}
+.buffs div:nth-child(2){border-bottom:2px solid #69bba7}
+.buffs div:nth-child(3){border-bottom:2px solid #d5ad68}
+.buffs div:nth-child(4){border-bottom:2px solid #e5c184}
+.buffs strong{font-size:30px;color:var(--gold-light);letter-spacing:-.06em}
+.buffs small{font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+.rosters{gap:12px}
+.rosters div,.phases div{
+  padding:19px;border-radius:13px;
+  background:linear-gradient(145deg,#182c43,#0e1c2e);
+  border:1px solid rgba(137,168,205,.16);
+  box-shadow:0 9px 20px #0002;
+}
+.rosters div:first-child{border-top:2px solid var(--blue)}
+.rosters div:last-child{border-top:2px solid var(--teal)}
+.rosters h3{font-size:15px;letter-spacing:.025em}
+.rosters p{font-size:14px;line-height:1.9;color:#e1e9f4;font-weight:750}
+.rosters small{font-size:11px;line-height:1.6}
+.rosters div[style*="ff7988"]{border-top-color:var(--ruby)}
+.rosters div[style*="ffad55"]{border-top-color:var(--amber)}
+.rosters div[style*="f6cd76"]{border-top-color:var(--gold)}
+.petgrid{gap:7px;margin-top:16px}
+.petgrid>div{
+  padding:13px 7px;border-radius:9px;
+  background:linear-gradient(145deg,#1a3048,#102035);
+  border:1px solid rgba(139,169,203,.13);
+  font-size:12px;font-weight:750;
+}
+.petgrid .name{color:#f0f5fb;background:#0b192a}
+.petgrid .active{
+  background:linear-gradient(135deg,#17694f,#104333);
+  border:1px solid #4ce0b2;color:#e0fff3;
+  box-shadow:0 0 15px #4ce0b214;
+}
+.petgrid .save{
+  background:linear-gradient(135deg,#47371e,#292519);
+  border:1px dashed #e8bd70;color:#ffe1a0;
+}
+.petgrid .expired{background:#101a28;color:#8192a9;opacity:.7}
+#petgrid+p.gold{margin-top:17px;font-weight:850;letter-spacing:.02em}
+#petgrid~p:not(.gold){color:#b6c5d8;font-size:13px}
+footer{
+  max-width:1120px;padding:20px 30px 40px;
+  border-top:1px solid rgba(139,169,203,.14);
+  color:#91a5bd;
+}
+footer strong{color:var(--gold-light);letter-spacing:.09em;text-transform:uppercase;font-size:10px}
+footer p{font-size:12px;line-height:1.7}
+.sensei{z-index:30}
+.sensei-avatar{
+  width:58px;height:58px;
+  border:2px solid var(--gold-light);
+  box-shadow:0 0 0 5px #e8bd7012,0 0 30px #72baff28;
+}
+.sensei-label{
+  font-size:8px;letter-spacing:.13em;padding:4px 8px;
+  color:#ffe5a6;background:#0b1a2c;border-color:#e8bd7070;
+}
+button:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--gold-light);outline-offset:3px;
+}
+@media(max-width:700px){
+  header{padding:25px 17px 20px}
+  .lang{position:static;margin-top:16px}
+  .hero{padding:40px 22px 38px;min-height:220px}
+  .hero:after{left:22px;font-size:8px;letter-spacing:.17em}
+  .hero .crest{width:145px;height:145px;font-size:100px;margin-right:0}
+  main{padding:0 17px 18px}
+  .panel{padding:19px;margin-bottom:13px}
+  .panel:before{left:19px;right:19px}
+  footer{padding:18px 17px 34px}
+}
+@media(max-width:520px){
+  .top{font-size:9px;letter-spacing:.13em}
+  .hero{gap:8px;padding:35px 16px 38px}
+  .hero h1{font-size:clamp(39px,10vw,55px)}
+  .hero .crest{width:92px;height:110px;font-size:67px}
+  .hero .crest:before{inset:5px}
+  .hero p{font-size:13px}
+  .stats{gap:7px}
+  .stats div{min-height:76px;padding:12px 8px 10px 12px}
+  .stats strong{font-size:29px}
+  .stats small{font-size:8px;letter-spacing:.1em}
+  .tabs{gap:6px;padding:10px 0 12px}
+  .tabs button{min-height:57px;padding:9px 8px;font-size:12px}
+  .tabs button small{font-size:8px;letter-spacing:.04em}
+  .panel h2{font-size:18px}
+  .panel .row{align-items:flex-start}
+  #player{min-width:0;width:100%;max-width:100%}
+  .panel .row:has(#player){display:grid;grid-template-columns:1fr;gap:10px}
+  .legend{gap:10px 13px;font-size:9px}
+  .step{font-size:12px;padding:11px}
+  .buffs{grid-template-columns:repeat(2,1fr)}
+  .buffs div{padding:12px 5px}
+  .buffs strong{font-size:27px}
+  .rosters{gap:8px}
+  .rosters div{padding:13px}
+  .rosters p{font-size:12px}
+  .petgrid{grid-template-columns:minmax(72px,1fr) repeat(3,1fr);gap:5px;font-size:10px}
+  .petgrid>div{padding:10px 3px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,body:after{animation:none!important}
+}
+@media print{
+  body{background:#fff;color:#102030}
+  .hero,.panel,.stats div,.rosters div,.buffs div,.step,.petgrid>div{background:#eef3fa;color:#102030;box-shadow:none}
+  .hero h1>span:first-child,.hero h1>span:nth-child(2),.panel h2,.rosters p{color:#102030}
+  .tabs{position:static;background:white}
+}
+
+</style></head><body>
+<!-- SENSEI NORMAN — white-haired guy -->
+<div class="sensei" title="Sensei Norman">
+  <div class="sensei-avatar">
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <!-- body / shoulders -->
+      <path d="M8,40 Q8,33 14,31 Q17,30 20,30 Q23,30 26,31 Q32,33 32,40Z" fill="#2a3a6a"/>
+      <!-- neck -->
+      <rect x="17.5" y="27" width="5" height="5" rx="1" fill="#f0c090"/>
+      <!-- face -->
+      <ellipse cx="20" cy="20" rx="9" ry="10" fill="#f5d0a0"/>
+      <!-- short neat white hair — sits on top only -->
+      <ellipse cx="20" cy="11.5" rx="9" ry="5" fill="#eeeeee"/>
+      <ellipse cx="20" cy="10" rx="7.5" ry="3.5" fill="#f5f5f5"/>
+      <!-- slight side pieces to ear level only -->
+      <ellipse cx="11.5" cy="16" rx="2.5" ry="4" fill="#eeeeee"/>
+      <ellipse cx="28.5" cy="16" rx="2.5" ry="4" fill="#eeeeee"/>
+      <!-- ears -->
+      <ellipse cx="11" cy="20" rx="2" ry="2.5" fill="#f0c090"/>
+      <ellipse cx="29" cy="20" rx="2" ry="2.5" fill="#f0c090"/>
+      <!-- left eye -->
+      <ellipse cx="16.5" cy="20.5" rx="2" ry="2.1" fill="white"/>
+      <ellipse cx="16.5" cy="20.7" rx="1.2" ry="1.3" fill="#4a6fa5"/>
+      <ellipse cx="16.5" cy="20.7" rx="0.6" ry="0.7" fill="#111"/>
+      <circle cx="17" cy="20.2" r="0.4" fill="white"/>
+      <!-- right eye -->
+      <ellipse cx="23.5" cy="20.5" rx="2" ry="2.1" fill="white"/>
+      <ellipse cx="23.5" cy="20.7" rx="1.2" ry="1.3" fill="#4a6fa5"/>
+      <ellipse cx="23.5" cy="20.7" rx="0.6" ry="0.7" fill="#111"/>
+      <circle cx="24" cy="20.2" r="0.4" fill="white"/>
+      <!-- eyebrows -->
+      <path d="M14.5,17.8 Q16.5,17 18.5,17.8" stroke="#cccccc" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <path d="M21.5,17.8 Q23.5,17 25.5,17.8" stroke="#cccccc" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <!-- nose -->
+      <path d="M19.3,24 Q20,25 20.7,24" stroke="#d09060" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+      <!-- friendly smile -->
+      <path d="M17.5,27 Q20,29 22.5,27" stroke="#b87040" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="sensei-label">Sensei Norman</div>
+</div>
+
+<header><div class="top"><span> KINGSHOT / TVT / MATCH 2</span><span class="gold">● BATTLE COMMAND</span></div><div class="lang"><button data-lang="0">English</button><button data-lang="1">العربية</button><button data-lang="2">简体中文</button></div><div class="hero"><div><h1><span data-i="ONE KINGDOM.">ONE KINGDOM.</span><br/><span><span data-i="ONE CROWN.">ONE CROWN.</span></span></h1><p><b style="color:#68aaff">VIP</b> + <b style="color:#4ed7aa">TVT</b> <span class="muted">vs</span> <b style="color:#ff7988">KKK</b> + <b style="color:#ffad55">K27</b></p></div><div class="crest">♛</div></div><div class="stats"><div><strong>8</strong><small><span data-i="Rally teams">Rally teams</span></small></div><div><strong>4</strong><small><span data-i="Turrets">Turrets</span></small></div><div><strong>2</strong><small><span data-i="Alliances">Alliances</span></small></div></div></header><main>
+<section class="panel"><div class="row"><h2><span data-i="Find your job">Find your job</span></h2><select aria-label="Choose your rally leader" id="player"><option value="">Choose your leader</option></select></div><div class="assignment" id="assignment"><span data-i="Follow your assigned rally leader.">Follow your assigned rally leader.</span></div><p class="muted" id="job"><span data-i="Each name means the entire team.">Each name means the entire team.</span></p></section>
+<div aria-label="Battle parts" class="tabs"><button aria-pressed="true" data-plan="1">PART 1<small>Warlegend · First 2 hours</small></button><button aria-pressed="false" data-plan="2">PART 2<small>Babu · Next 2 hours</small></button><button aria-pressed="false" data-plan="3">PART 3<small>Pablo · Final 1 hour</small></button></div>
+<section class="panel"><div class="row"><h2 id="planTitle">Part 1 — Warlegend</h2><button class="copy" id="copy"><span data-i="Copy orders">Copy orders</span></button></div><p class="muted" id="subtitle"></p><div class="legend"><span><i class="dot" style="background:#68aaff"></i><span data-i="BLUE">BLUE</span> — VIP</span><span><i class="dot" style="background:#4ed7aa"></i><span data-i="GREEN">GREEN</span> — TVT</span><span><i class="dot" style="background:#ff7988"></i><span data-i="RED">RED</span> — KKK (Helen)</span><span><i class="dot" style="background:#ffad55"></i><span data-i="ORANGE">ORANGE</span> — K27 (Aziz)</span></div><svg aria-label="Battlefield plan" class="map" id="map" role="img" viewBox="0 0 520 480"></svg><div class="steps" id="steps"></div><p class="status" id="copystatus" role="status"></p><details><summary data-i="Full explanation"></summary><p data-i="A detail" id="detail1"></p></details></section>
+<section class="panel"><h2>🐾 <span data-i="Pet rotation"></span></h2><div class="petgrid" id="petgrid"></div><p class="gold" id="petnote">Pet skills follow the three-part schedule.</p><details open=""><summary data-i="Full explanation"></summary><p data-i="pet detail"></p></details></section>
+<section class="panel"><h2><span data-i="More turrets = more lethality"></span></h2><div class="buffs"><div>1 🗼<strong>5%</strong><small data-i="Squad lethality"></small></div><div>2 🗼<strong>10%</strong><small data-i="Squad lethality"></small></div><div>3 🗼<strong>15%</strong><small data-i="Squad lethality"></small></div><div>4 🗼<strong>20%</strong><small data-i="Squad lethality"></small></div></div><details><summary data-i="Full explanation"></summary><p data-i="turret detail" id="detail3"></p></details></section>
+<section class="panel"><h2><span data-i="Alliance split">Alliance split</span></h2><div class="rosters"><div><h3 style="color:#68aaff">VIP · <span data-i="BLUE"></span> · <span data-i="4 teams"></span></h3><p>Warlegend · Pablo<br/>Elgyar · KGB</p><small data-i="Counter-rallies and retakes the castle."></small></div><div><h3 style="color:#4ed7aa">TVT · <span data-i="GREEN"></span> · <span data-i="4 teams"></span></h3><p>BABU · Damar<br/>Ideal · Buffalo</p><small data-i="Save TVT slots for castle reinforcers."></small></div></div><div class="rosters" style="margin-top:10px"><div style="border-top:3px solid #ff7988"><h3 style="color:#ff7988">KKK · <span data-i="RED"></span></h3><p>Helen</p><small data-i="Opponent rally leader."></small></div><div style="border-top:3px solid #ffad55"><h3 style="color:#ffad55">K27 · <span data-i="ORANGE"></span></h3><p>Aziz</p><small data-i="Opponent rally leader."></small></div></div><div class="rosters" style="grid-template-columns:1fr;margin-top:10px"><div style="border-top:3px solid #f6cd76"><h3><span data-i="Secondary rally leaders"></span></h3><p><span data-i="North"></span> — Ideal<br/><span data-i="South"></span> — Elgyar<br/><span data-i="East"></span> — Buffalo<br/><span data-i="West"></span> — KGB</p></div></div><details><summary data-i="Full explanation"></summary><p data-i="alliance detail" id="detail4"></p></details></section></main><footer><strong data-i="Planning notes"></strong><p data-i="notes"></p></footer>
+<script>
+const dict={"BATTLE COMMAND": ["BATTLE COMMAND", "قيادة المعركة", "战斗指挥"], "ONE KINGDOM.": ["ONE KINGDOM.", "مملكة واحدة.", "同一个王国。"], "ONE CROWN.": ["ONE CROWN.", "تاج واحد.", "同一顶王冠。"], "Rally teams": ["Rally teams", "فرق الحشد", "集结队伍"], "Turrets": ["Turrets", "الأبراج", "炮塔"], "Alliances": ["Alliances", "التحالفات", "联盟"], "Find your job": ["Find your job", "اعرف مهمتك", "查看你的任务"], "Choose your leader": ["Choose your leader", "اختر قائدك", "选择集结队长"], "Follow your assigned rally leader.": ["Follow your assigned rally leader.", "اتبع قائد الحشد المخصص لك.", "跟随指定的集结队长。"], "Each name means the entire team.": ["Each name means the entire team.", "كل اسم يعني الفريق بأكمله.", "每个名字代表整个队伍。"], "DEFEND": ["DEFEND", "دفاع", "防守"], "ATTACK": ["ATTACK", "هجوم", "进攻"], "ALL IN": ["ALL IN", "هجوم شامل", "全员进攻"], "We hold": ["We hold", "نحن نسيطر", "我方占领"], "Last resort": ["Last resort", "الخيار الأخير", "最后手段"], "Copy orders": ["Copy orders", "نسخ الأوامر", "复制指令"], "Copied!": ["Copied!", "تم النسخ!", "已复制！"], "Full explanation": ["Full explanation", "الشرح الكامل", "详细说明"], "Castle": ["Castle", "القلعة", "城堡"], "Counter-rally": ["Counter-rally", "حشد مضاد", "反击集结"], "North Turret": ["North Turret", "البرج الشمالي", "北炮塔"], "South Turret": ["South Turret", "البرج الجنوبي", "南炮塔"], "West Turret": ["West Turret", "البرج الغربي", "西炮塔"], "East Turret": ["East Turret", "البرج الشرقي", "东炮塔"], "Triple rally": ["Triple rally", "حشد ثلاثي", "三连集结"], "ALL 8 TEAMS": ["ALL 8 TEAMS", "الفرق الثمانية", "全部8队"], "Pet rotation": ["Pet rotation", "تناوب مهارات الحيوانات", "宠物技能轮换"], "0–2 hours": ["0–2 hours", "أول ساعتين", "前2小时"], "2–4 hours": ["2–4 hours", "من ساعتين إلى أربع", "第2–4小时"], "ACTIVE": ["ACTIVE", "مفعّل", "已激活"], "SAVE": ["SAVE", "احتفظ به", "保留"], "EXPIRED": ["EXPIRED", "انتهى", "已结束"], "At hour 2: switch buffs": ["At hour 2: switch buffs", "بعد ساعتين: بدّل المهارات", "第2小时：切换技能"], "Do not activate all four at once.": ["Do not activate all four at once.", "لا تفعّل المهارات الأربع معاً.", "不要同时激活四人的技能。"], "More turrets = more lethality": ["More turrets = more lethality", "أبراج أكثر = فتك أعلى", "炮塔越多，杀伤力越高"], "Turret count": ["Turret count", "عدد الأبراج", "炮塔数量"], "Squad lethality": ["Squad lethality", "فتك القوات", "部队杀伤力"], "Alliance split": ["Alliance split", "توزيع التحالفات", "联盟分配"], "Take your turret. Help other turret teams.": ["Take your turret. Help other turret teams.", "سيطر على برجك وساعد الفرق الأخرى.", "占领自己的炮塔，并支援其他炮塔队。"], "Join the all-in castle rallies.": ["Join the all-in castle rallies.", "شارك في الحشد الشامل للقلعة.", "参加全员城堡集结。"], "Save pet until hour 2.": ["Save pet until hour 2.", "احتفظ بالمهارة حتى مرور ساعتين.", "宠物技能保留至第2小时。"], "Pet ON at start.": ["Pet ON at start.", "فعّل المهارة عند البداية.", "开战激活宠物技能。"], "Hold castle after handover.": ["Hold castle after handover.", "دافع عن القلعة بعد تسلّمها.", "交接后守住城堡。"], "Prepare counter-rallies.": ["Prepare counter-rallies.", "جهّز الحشود المضادة.", "准备反击集结。"], "Planning notes": ["Planning notes", "ملاحظات التخطيط", "计划备注"], "Plan A — We hold": ["Plan A — We hold", "الخطة A — نحن نسيطر", "计划 A — 我方占领"], "Defend. Counter. Refill.": ["Defend. Counter. Refill.", "دافع. ردّ. عزّز.", "防守、反击、补兵。"], "Turret teams: keep as many turrets as possible.": ["Turret teams: keep as many turrets as possible.", "فرق الأبراج: سيطروا على أكبر عدد ممكن.", "炮塔队：尽量控制更多炮塔。"], "Plan C — Extreme Inefficiency": ["Plan C — Extreme Inefficiency", "الخطة C — كفاءة منخفضة جداً", "计划 C — 极低效率"], "R4 calls Plan C.": ["R4 calls Plan C.", "يعلن R4 الخطة C.", "R4宣布计划C。"], "ALL 8 teams rally the castle.": ["ALL 8 teams rally the castle.", "كل الفرق الثمانية تحشد نحو القلعة.", "全部8队集结进攻城堡。"], "BLUE": ["BLUE", "أزرق", "蓝色"], "GREEN": ["GREEN", "أخضر", "绿色"], "RED": ["RED", "أحمر", "红色"], "ORANGE": ["ORANGE", "برتقالي", "橙色"], "K27 holds": ["K27 holds", "K27 يسيطر", "K27占领"], "Last resort · K27 holds": ["Last resort · K27 holds", "الخيار الأخير · K27 يسيطر", "最后手段 · K27占领"], "NORTH · TVT": ["NORTH · TVT", "شمال · TVT", "北 · TVT"], "SOUTH · VIP": ["SOUTH · VIP", "جنوب · VIP", "南 · VIP"], "WEST · VIP": ["WEST · VIP", "غرب · VIP", "西 · VIP"], "EAST · TVT": ["EAST · TVT", "شرق · TVT", "东 · TVT"], "KKK · ATTACK": ["KKK · ATTACK", "KKK · هجوم", "KKK · 进攻"], "K27 · ATTACK": ["K27 · ATTACK", "K27 · هجوم", "K27 · 进攻"], "VIP · COUNTER": ["VIP · COUNTER", "VIP · رد", "VIP · 反击"], "VIP · CALL": ["VIP · CALL", "VIP · حشد", "VIP · 集结"], "TVT · HIT LAST": ["TVT · HIT LAST", "TVT · أخيراً", "TVT · 最后到达"], "TVT · SUPPORT": ["TVT · SUPPORT", "TVT · دعم", "TVT · 支援"], "4 teams": ["4 teams", "4 فرق", "4支队伍"], "Save TVT slots for castle reinforcers.": ["Save TVT slots for castle reinforcers.", "اترك أماكن في TVT لتعزيز القلعة.", "为TVT城堡增援人员保留名额。"], "Counter-rallies and retakes the castle.": ["Counter-rallies and retakes the castle.", "تحشد للرد وتستعيد القلعة.", "负责反击集结并夺回城堡。"], "Opponent rally leader.": ["Opponent rally leader.", "قائد حشد الخصم.", "对手集结队长。"], "Secondary rally leaders": ["Secondary rally leaders", "قادة الحشد الثانويون", "次级集结队长"], "North": ["North", "شمال", "北"], "South": ["South", "جنوب", "南"], "East": ["East", "شرق", "东"], "West": ["West", "غرب", "西"], "Pet ON at start. Secure castle first; support TVT.": ["Pet ON at start. Secure castle first; support TVT.", "فعّل المهارة عند البداية. استولِ على القلعة أولاً وادعم TVT.", "开战激活宠物技能，先占城堡并支援TVT。"], "Call after VIP.": ["Call after VIP.", "ابدأ الحشد بعد VIP.", "在VIP之后发起集结。"], "Call rally before BABU.": ["Call rally before BABU.", "ابدأ الحشد قبل BABU.", "在BABU之前发起集结。"], "Plan B — K27 holds": ["Plan B — K27 holds", "الخطة B — K27 يسيطر", "计划 B — K27占领"], "Three rallies. BABU hits last.": ["Three rallies. BABU hits last.", "ثلاثة حشود. BABU يصل أخيراً.", "三连集结，BABU最后到达。"], "Last resort. K27 holds. All eight teams go centre.": ["Last resort. K27 holds. All eight teams go centre.", "الخيار الأخير. K27 يسيطر. كل الفرق الثمانية إلى الوسط.", "最后手段，K27占领，全部8队前往中心。"], "Damar: pet ON, take castle first.": ["Damar: pet ON, take castle first.", "Damar: فعّل المهارة واحتل القلعة أولاً.", "Damar：激活宠物技能，先占城堡。"], "Helen + Aziz attack. Warlegend + Pablo prepare counters.": ["Helen + Aziz attack. Warlegend + Pablo prepare counters.", "Helen وAziz يهاجمان. Warlegend وPablo يجهزان الرد.", "Helen与Aziz进攻，Warlegend与Pablo准备反击。"], "K27 takes castle? VIP counter-rallies.": ["K27 takes castle? VIP counter-rallies.", "إذا أخذ K27 القلعة، يرد VIP بالحشد.", "K27夺城？VIP反击集结。"], "VIP recovers castle → hand it to BABU.": ["VIP recovers castle → hand it to BABU.", "يستعيد VIP القلعة ثم يسلمها إلى BABU.", "VIP夺回城堡后交给BABU。"], "TVT: fill BABU FAST. Turret teams stay.": ["TVT: fill BABU FAST. Turret teams stay.", "TVT: عزّز BABU بسرعة. فرق الأبراج تبقى.", "TVT：迅速补满BABU驻军，炮塔队继续作战。"], "Warlegend + Pablo call rallies.": ["Warlegend + Pablo call rallies.", "Warlegend وPablo يبدآن الحشد.", "Warlegend与Pablo发起集结。"], "BABU calls right after. Time arrivals so BABU hits last.": ["BABU calls right after. Time arrivals so BABU hits last.", "BABU يحشد بعدهما مباشرة. نسّق الوصول ليصل أخيراً.", "BABU紧接着发起集结，协调到达时间，让BABU最后攻击。"], "Damar + TVT ready to reinforce.": ["Damar + TVT ready to reinforce.", "Damar وTVT جاهزون للتعزيز.", "Damar与TVT准备增援。"], "Take castle → fill BABU → Plan A.": ["Take castle → fill BABU → Plan A.", "استولِ على القلعة، عزّز BABU، ثم عد للخطة A.", "夺城 → 补满BABU驻军 → 计划A。"], "Ideal, Elgyar, KGB, Buffalo leave turret duty.": ["Ideal, Elgyar, KGB, Buffalo leave turret duty.", "Ideal وElgyar وKGB وBuffalo يتركون مهمة الأبراج.", "Ideal、Elgyar、KGB、Buffalo暂停炮塔任务。"], "Castle recovered? Fill BABU. Return to turrets.": ["Castle recovered? Fill BABU. Return to turrets.", "بعد استعادة القلعة، عزّز BABU وعد للأبراج.", "夺回城堡后补满BABU驻军，炮塔队归位。"], "A detail": ["At the start, Damar uses his pet capacity buff and takes the castle for TVT. BABU and Damar focus on the centre. When Helen and Aziz launch rallies, Warlegend and Pablo prepare counter-rallies from VIP. If TVT holds, avoid wasting unnecessary counter-rallies. If K27 takes the castle, VIP tries to take it back and hands it to BABU. TVT reinforcers must be ready to fill BABU immediately. Ideal, Elgyar, KGB and Buffalo keep fighting for turrets throughout.", "في البداية يفعّل Damar مهارة زيادة السعة ويأخذ القلعة لصالح TVT. يركز BABU وDamar على الوسط. عندما يبدأ Helen وAziz الحشد، يجهز Warlegend وPablo حشود الرد من VIP. إذا صمد TVT فلا تهدر حشود الرد. إذا أخذ K27 القلعة، يحاول VIP استعادتها وتسليمها إلى BABU. يجب أن تكون تعزيزات TVT جاهزة لملء حامية BABU فوراً. تستمر فرق Ideal وElgyar وKGB وBuffalo في القتال على الأبراج.", "开战时Damar激活增加容量的宠物技能，为TVT先占城堡。BABU与Damar专注中心。Helen与Aziz发起集结时，Warlegend与Pablo在VIP准备反击。如果TVT守住城堡，不要浪费反击集结。如果K27夺城，VIP尝试夺回并交给BABU。TVT增援人员必须立即补满BABU驻军。Ideal、Elgyar、KGB和Buffalo继续争夺炮塔。"], "B detail": ["When K27 holds the castle, Warlegend and Pablo launch rallies from VIP. BABU launches right after them from TVT. Coordinate march times so the VIP rallies arrive before BABU, leaving little time for K27 to refill. Damar and TVT reinforcers stay ready. If VIP captures first, arrange the handover to BABU. Once TVT holds securely, return to Plan A. The four turret teams keep as many turrets as possible to support the castle attack.", "عندما يسيطر K27 على القلعة، يبدأ Warlegend وPablo الحشد من VIP، ثم يبدأ BABU مباشرة من TVT. نسّق أوقات المسير حتى تصل حشود VIP قبل BABU ولا تترك وقتاً كافياً لتعزيز K27. يبقى Damar وتعزيزات TVT جاهزين. إذا استولى VIP أولاً، نسّق التسليم إلى BABU. بعد تثبيت دفاع TVT، عد للخطة A. تحافظ فرق الأبراج الأربعة على أكبر عدد ممكن من الأبراج لدعم الهجوم.", "K27占城时，Warlegend与Pablo从VIP发起集结，BABU随后从TVT发起集结。协调行军时间，使VIP先到、BABU最后到，减少K27补兵时间。Damar与TVT增援人员随时准备。如果VIP先夺城，安排交接给BABU。TVT稳固占领后返回计划A。四支炮塔队尽量控制更多炮塔，支援城堡进攻。"], "C detail": ["If normal plans fail or time is critical, R4 may call Plan C. K27 holds the castle. All eight rally teams focus on the castle, including the four turret teams. This is inefficient because we give up dedicated turret control and may lose its lethality benefits. Coordinate rallies rather than attacking randomly. After recovery, fill BABU and send turret teams back to their assignments.", "إذا فشلت الخطط العادية أو ضاق الوقت، يمكن لـ R4 إعلان الخطة C. يسيطر K27 على القلعة. تركز الفرق الثمانية على القلعة بما فيها فرق الأبراج الأربعة. هذه الخطة أقل كفاءة لأننا نتخلى عن السيطرة المخصصة للأبراج وقد نفقد مكافآت الفتك. نسّق الحشود بدلاً من الهجوم العشوائي. بعد الاستعادة عزّز BABU وأعد فرق الأبراج إلى مواقعها.", "常规计划失败或时间紧迫时，R4可宣布计划C。K27占据城堡。包括四支炮塔队在内的全部8队集中进攻城堡。由于放弃专门的炮塔控制，可能失去杀伤力加成，因此效率较低。协调集结，不要随意进攻。夺回后补满BABU驻军，炮塔队返回原任务。"], "pet detail": ["The pet skill increases capacity, not the number of rally teams. At the start only Damar (TVT) and Warlegend (VIP) activate it. BABU and Pablo save theirs. After two hours, Damar and Warlegend expire; BABU and Pablo activate theirs for the next two hours. This keeps a buffed leader available in each alliance for both phases. It does not mean every leader is buffed. Confirm how capacity works when castle ownership changes.", "مهارة الحيوان تزيد السعة وليس عدد فرق الحشد. في البداية يفعّلها فقط Damar من TVT وWarlegend من VIP. يحتفظ BABU وPablo بمهارتيهما. بعد ساعتين تنتهي مهارتا Damar وWarlegend، ويفعّل BABU وPablo مهارتيهما للساعتين التاليتين. بذلك يتوفر قائد بمهارة مفعلة في كل تحالف خلال المرحلتين، وليس كل القادة. تأكد من آلية السعة عند تغيير مالك القلعة.", "宠物技能增加容量，而不是集结队伍数量。开战时只有TVT的Damar和VIP的Warlegend激活技能。BABU与Pablo保留技能。两小时后Damar和Warlegend技能结束，BABU与Pablo激活技能，持续接下来两小时。这样每个联盟在两个阶段都有一名技能生效的队长，并非所有队长都有加成。需确认城堡交接时容量的计算方式。"], "turret detail": ["Ideal takes North, Elgyar South, KGB West and Buffalo East. These are primary assignments, not restrictions. Teams may help each other, switch targets or combine rallies. Keep as many turrets as possible during A and B. The supplied guide lists 8%, 12%, 15% and 20% squad lethality for one to four turrets; confirm whether buffs apply across alliances.", "Ideal للشمال وElgyar للجنوب وKGB للغرب وBuffalo للشرق. هذه مهام أساسية وليست قيوداً. يمكن للفرق مساعدة بعضها وتبديل الأهداف أو دمج الحشود. سيطروا على أكبر عدد من الأبراج في A وB. يذكر الدليل مكافآت فتك 8% و12% و15% و20% لبرج إلى أربعة أبراج؛ تأكد من تطبيقها بين التحالفات.", "Ideal负责北塔，Elgyar南塔，KGB西塔，Buffalo东塔。这是主要任务，并非限制。各队可互相支援、交换目标或联合集结。A和B期间尽量控制更多炮塔。原指南列出1至4塔分别提供8%、12%、15%、20%部队杀伤力加成；需确认跨联盟是否生效。"], "alliance detail": ["TVT needs space for dedicated castle reinforcers. Each leader name represents their entire team. Join your assigned alliance and follow your own rally leader.", "يحتاج TVT إلى أماكن لمخصصي تعزيز القلعة. كل اسم قائد يمثل فريقه كاملاً. انضم إلى تحالفك المحدد واتبع قائدك.", "TVT需要为城堡专职增援人员留出名额。每个队长名字代表整个队伍。加入指定联盟并跟随自己的集结队长。"], "notes": ["The alliance placement of Ideal, Elgyar, KGB and Buffalo is as supplied. Confirm handover mechanics, pet capacity and cross-alliance turret bonuses. Plan C activation and return procedure are suggested. Maps are schematic.", "توزيع Ideal وElgyar وKGB وBuffalo على التحالفات كما ورد في المعطيات. تأكد من آلية التسليم وسعة الحيوانات ومكافآت الأبراج بين التحالفات. تفعيل الخطة C والعودة منها مقترحان. الخرائط توضيحية.", "Ideal、Elgyar、KGB和Buffalo的联盟分配以提供的信息为准。请确认交接机制、宠物容量和跨联盟炮塔加成。计划C启动及恢复流程为建议。地图仅为示意。"]};
+const teams=[['Babu','TVT','Castle'],['Damar','TVT','Castle'],['Warlegend','VIP','Counter-rally'],['Pablo','VIP','Counter-rally'],['Ideal','TVT','North Turret'],['Elgyar','VIP','South Turret'],['KGB','VIP','West Turret'],['Buffalo','TVT','East Turret']];
+const plans={'1':{title:'Part 1 — Warlegend',sub:'First 2 hours',steps:['Warlegend starts and activates his pets.','Babu stays at TVT to handle counter-rallies.','TVT: Babu and Damar.','VIP: Warlegend and Pablo.']},'2':{title:'Part 2 — Babu',sub:'Next 2 hours',steps:['Babu activates his pets.','Babu switches places with Warlegend.','VIP: Babu and Pablo.','TVT: Warlegend and Damar handle counter-rallies.']},'3':{title:'Part 3 — Pablo',sub:'Final 1 hour',steps:['Pablo finally activates his pets.','He saves them for the final hour after the first three hours.','Pablo takes control for the final part.']}};
+let current='1',lang=0;const $=id=>document.getElementById(id);const tr=k=>dict[k]?.[lang]??k;
+teams.forEach(t=>{let o=document.createElement('option');o.value=t[0];o.textContent=t[0];$('player').append(o)});
+function job(){let t=teams.find(t=>t[0]===$('player').value);if(!t){$('assignment').textContent=tr('Follow your assigned rally leader.');$('job').textContent=tr('Each name means the entire team.');return;}
+$('assignment').textContent=t[0]+' · '+t[1]+' · '+tr(t[2]);
+$('job').textContent=t[2].includes('Turret')?tr('Take your turret. Help other turret teams.'):t[0]==='Babu'?(current==='1'?'Stay at TVT and handle counter-rallies.':current==='2'?'Activate pets and switch places with Warlegend.':'Support Pablo’s final-hour control.'):t[0]==='Warlegend'?(current==='1'?'Activate pets at the start.':current==='2'?'Switch places with Babu; handle TVT counter-rallies.':'Part 3 is led by Pablo.'):t[0]==='Pablo'?(current==='3'?'Activate pets and take control.':'Save pets until the final hour.'):t[0]==='Damar'?'Stay with Babu at TVT in Part 1; with Warlegend at TVT in Parts 2 and 3.':'Keep the same turret assignment in every part.';}
+$('player').onchange=job;
+const COL={VIP:'#68aaff',TVT:'#4ed7aa',KKK:'#ff7988',K27:'#ffad55'},color=a=>COL[a];
+function node(x,y,name,sub,a,w=116){let c=color(a);return `<g><rect x="${x-w/2}" y="${y-25}" width="${w}" height="50" rx="9" fill="#14263a" stroke="${c}" stroke-width="1.6"/><text x="${x}" y="${y-4}" fill="${c}" text-anchor="middle" font-size="10" font-weight="700">${tr(sub)}</text><text x="${x}" y="${y+13}" fill="#fff" text-anchor="middle" font-size="${name.length>14?11:14}" font-weight="800">${name}</text></g>`}
+function arrow(x,y,X,Y,a){return `<path class="route" d="M${x} ${y} L${X} ${Y}" stroke="${color(a)}" stroke-width="3" fill="none" marker-end="url(#${a})"/>`}
+function draw(){let s='<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#25364b" stroke-width=".7"/></pattern>'+['VIP','TVT','KKK','K27'].map(a=>`<marker id="${a}" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="${color(a)}"/></marker>`).join('')+'</defs><rect width="520" height="480" rx="16" fill="#0b1727"/><rect width="520" height="480" rx="16" fill="url(#grid)"/><circle cx="260" cy="240" r="145" fill="none" stroke="#33465c" stroke-dasharray="4 7"/>';
+let tur=[[260,34,'Ideal','NORTH · TVT','TVT'],[260,446,'Elgyar','SOUTH · VIP','VIP'],[64,240,'KGB','WEST · VIP','VIP'],[456,240,'Buffalo','EAST · TVT','TVT']];tur.forEach(t=>{s+=`<line x1="${t[0]}" y1="${t[1]}" x2="260" y2="240" stroke="#d6a850" stroke-dasharray="3 7" opacity=".5"/>`});
+if(current==='1'){s+=arrow(110,105,215,196,'VIP')+arrow(410,105,305,196,'VIP');s+=node(110,105,'Warlegend','VIP · LEAD','VIP')+node(410,105,'Pablo','VIP','VIP')+node(110,365,'Babu','TVT · COUNTER','TVT')+node(410,365,'Damar','TVT','TVT');}
+else if(current==='2'){s+=arrow(110,105,215,196,'VIP')+arrow(410,105,305,196,'VIP');s+=node(110,105,'Babu','VIP · LEAD','VIP')+node(410,105,'Pablo','VIP','VIP')+node(110,365,'Warlegend','TVT · COUNTER','TVT')+node(410,365,'Damar','TVT','TVT');}
+else{s+=node(110,105,'Pablo','VIP · LEAD','VIP')+node(410,105,'Warlegend','VIP','VIP')+node(110,365,'Babu','TVT','TVT')+node(410,365,'Damar','TVT','TVT');}
+tur.forEach(t=>s+=node(...t));
+let a='TVT';s+=`<rect x="194" y="190" width="132" height="100" rx="14" fill="#172a40" stroke="${color(a)}" stroke-width="3"/><text x="260" y="220" text-anchor="middle" font-size="27">🏰</text><text x="260" y="242" text-anchor="middle" fill="${color(a)}" font-size="14" font-weight="800">${a} ${tr("Castle")}</text><text x="260" y="262" text-anchor="middle" fill="#fff" font-size="12">${current==='1'?'BABU + Damar':current==='2'?'Warlegend + Damar':'Pablo leads'}</text>`;$('map').innerHTML=s;}
+function render(){document.documentElement.lang=['en','ar','zh-Hans'][lang];document.documentElement.dir=lang===1?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.lang)===lang));$('player').options[0].textContent=tr('Choose your leader');let p=plans[current];$('planTitle').textContent=tr(p.title);$('subtitle').textContent=tr(p.sub);$('steps').innerHTML=p.steps.map((s,i)=>`<div class="step"><span class="num">${i+1}</span><span>${tr(s)}</span></div>`).join('');$('detail1').textContent=current==='1'?'Warlegend leads the opening two hours. Babu remains at TVT with Damar to handle counter-rallies. VIP is held by Warlegend and Pablo.':current==='2'?'For the next two hours, Babu activates his pets and switches places with Warlegend. Babu and Pablo are at VIP; Warlegend and Damar are at TVT handling counter-rallies.':'Pablo activates his pets only for the final hour, after saving them through the first three hours, and takes control for the final part.';document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.plan===current));$('copystatus').textContent='';
+$('petgrid').innerHTML='<div>🐾</div><div>Part 1 · 0–2h</div><div>Part 2 · 2–4h</div><div>Part 3 · 4–5h</div>'+[['Warlegend','VIP','ACTIVE','EXPIRED','EXPIRED'],['Babu','TVT','SAVE','ACTIVE','EXPIRED'],['Pablo','VIP','SAVE','SAVE','ACTIVE']].map(r=>`<div class="name" style="color:${color(r[1])}">${r[0]}<small>${r[1]}</small></div>`+r.slice(2).map(v=>`<div class="${v.toLowerCase()}">${v==='ACTIVE'?'● ':v==='SAVE'?'◷ ':'— '}${v}</div>`).join('')).join('');$('petnote').textContent='Warlegend activates first; Babu takes over for the next two hours; Pablo saves his pets until the final hour.';draw();job();}
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{current=b.dataset.plan;render()});document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=Number(b.dataset.lang);render()});
+$('copy').onclick=async()=>{let p=plans[current],msg=p.title+'\n'+p.steps.join('\n')+'\nTower rally leaders remain unchanged in all parts: Ideal (North), Elgyar (South), KGB (West), Buffalo (East).\nTower lethality: 1 tower 5%; 2 towers 10%; 3 towers 15%; 4 towers 20%.';let ok=false;try{await navigator.clipboard.writeText(msg);ok=true}catch(e){try{let t=document.createElement('textarea');t.value=msg;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}$('copystatus').textContent=ok?tr('Copied!'):msg};
+render();
+</script>
+</body></html>
